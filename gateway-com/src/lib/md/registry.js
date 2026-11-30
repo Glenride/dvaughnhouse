@@ -377,7 +377,7 @@ export const ROUTES = [
     aiSummary:
       "D'Vaughn House is an Independent AI Orchestrator in Cincinnati, Ohio, and founder of Glenride. This is the gateway to his work: AI systems, Glenride research, and 11 public projects.",
     description:
-      "I help operators and decision-makers see where their critical systems break before harm hits. Founder of Glenride, an independent, AI-native think tank.",
+      "I help operators and decision-makers see where their critical systems break before harm hits. Founder of Glenride, an independent research and innovation institution.",
     updated: "2026-11-23",
     section: "core",
     render: homeBody,
@@ -389,7 +389,7 @@ export const ROUTES = [
     summary:
       "Built in regulated rooms. Building outside them now: over a decade in clinical research, now an independent AI orchestrator and founder of Glenride.",
     aiSummary:
-      "About D'Vaughn House: over a decade managing data pipelines and regulatory compliance for clinical trials, now an independent AI orchestrator and founder of Glenride, an independent, AI-native think tank.",
+      "About D'Vaughn House: over a decade managing data pipelines and regulatory compliance for clinical trials, now an independent AI orchestrator and founder of Glenride, an independent research and innovation institution.",
     description:
       "About D'Vaughn House: clinical research background, Glenride, and the five pillars of the work.",
     updated: "2026-10-21",

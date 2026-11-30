@@ -16,7 +16,7 @@ export const SITE = {
   contactEmail: "dvaughn@dvaughnhouse.com",
   // Public contact form lives on the homepage (/#contact).
   glenride:
-    "Glenride is an independent, AI-native think tank. We find where critical systems break before the break becomes harm — and we publish a record anyone can check.",
+    "Glenride is an independent research and innovation institution. We close the gap between knowledge and application, technological capability and practical results, and human potential and meaningful progress.",
   // No social-profile links are published in the site's own copy, so
   // sameAs is intentionally empty — never invent one.
   sameAs: [],

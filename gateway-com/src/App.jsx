@@ -123,13 +123,13 @@ function AboutPage() {
             About Glenride
           </p>
           <p className="mt-4 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl dark:text-cream">
-            Glenride is an independent, AI-native think tank. We find where critical systems break before the break becomes harm &mdash; and we publish a record anyone can check.
+            Glenride is an independent research and innovation institution. We close the gap between knowledge and application, technological capability and practical results, and human potential and meaningful progress.
           </p>
           <p className="mt-4 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
-            We study supply chains, pharmaceutical data, and the software systems modern life quietly depends on. We measure what others guess at, we show our sources, and we sign our work. When a finding is strong enough to change a rule, we carry it to the people who write the rules. When an answer can become a tool, we build the tool.
+            We bring together research, artificial intelligence, and engineering to investigate complex problems and develop practical solutions. We help businesses and institutions make better decisions, researchers and professionals translate knowledge into application, and entrepreneurs and innovators turn promising ideas into viable products and ventures.
           </p>
           <p className="mt-4 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
-            Our money comes from our work, so our conclusions answer to evidence, not to a sponsor. &mdash; D&rsquo;Vaughn House, Founder
+            Pioneering Human and AI Synergy for the Greatest Good. &mdash; D&rsquo;Vaughn House, Founder
           </p>
         </div>
       </div>
