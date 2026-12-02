@@ -68,7 +68,7 @@ const RAW_PROJECTS = [
   {
     id: "dquizz",
     label: "D’Quizz",
-    href: "https://app.dvaughnhouse.com",
+    href: "https://dquizz.glenride.com",
     status: "Live — since October 22, 2026",
     state: "live",
     line: "My most shipped product: a quiz-funnel tool with sign-in and Stripe subscriptions fully wired — plans run Starter $29/mo, Pro $99/mo, Agency $399/mo.",
