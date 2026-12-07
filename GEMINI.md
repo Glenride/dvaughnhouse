@@ -11,7 +11,7 @@ from the repository root (or `bash check-language.sh` inside `thinktank-os/`).
 1. **Never commit if `thinktank-os/check-language.sh` fails** (exit code non-zero).
 2. **Banned Patterns**:
    - `sovereign`
-   - `Glenride Institute` (use "Glenride", "independent, AI-native think tank")
+   - `Glenride Institute` (use "Glenride", "intelligence infrastructure company")
    - `tenfold`
    - `air-gapped`
    - `indigo-` (use burnt sienna / `#E97451` palette instead)

@@ -114,7 +114,7 @@ function aboutBody() {
   return [
     "For over a decade I managed data pipelines and regulatory compliance for clinical trials — first at the University of Cincinnati, then at AstraZeneca and Merck. That work taught me two things: how to run systems where mistakes have consequences, and how much good work dies inside bureaucracy.",
     "",
-    "Today I operate as an independent AI orchestrator. I design agentic systems that run on hardware I own, publish research through an independent think tank, and build in public so the receipts are visible. Human judgment stays at the top of every system I ship — the machine proposes, the Human decides.",
+    "Today I operate as an independent AI orchestrator. I design agentic systems that run on hardware I own, publish research through Glenride, and build in public so the receipts are visible. Human judgment stays at the top of every system I ship — the machine proposes, the Human decides.",
     "",
     "## About Glenride",
     "",
@@ -377,7 +377,7 @@ export const ROUTES = [
     aiSummary:
       "D'Vaughn House is an Independent AI Orchestrator in Cincinnati, Ohio, and founder of Glenride. This is the gateway to his work: AI systems, Glenride research, and 11 public projects.",
     description:
-      "I help operators and decision-makers see where their critical systems break before harm hits. Founder of Glenride, an independent research and innovation institution.",
+      "I help operators and decision-makers see where their critical systems break before harm hits. Founder of Glenride, which is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge.",
     updated: "2026-11-23",
     section: "core",
     render: homeBody,
@@ -389,7 +389,7 @@ export const ROUTES = [
     summary:
       "Built in regulated rooms. Building outside them now: over a decade in clinical research, now an independent AI orchestrator and founder of Glenride.",
     aiSummary:
-      "About D'Vaughn House: over a decade managing data pipelines and regulatory compliance for clinical trials, now an independent AI orchestrator and founder of Glenride, an independent research and innovation institution.",
+      "About D'Vaughn House: over a decade managing data pipelines and regulatory compliance for clinical trials, now an independent AI orchestrator and founder of Glenride, which is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge.",
     description:
       "About D'Vaughn House: clinical research background, Glenride, and the five pillars of the work.",
     updated: "2026-10-21",

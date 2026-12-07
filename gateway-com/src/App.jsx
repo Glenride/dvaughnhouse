@@ -105,7 +105,7 @@ function AboutPage() {
         <p className="text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
           Today I operate as an independent AI orchestrator. I design
           agentic systems that run on hardware I own, publish research
-          through an independent think tank, and build in public so the
+          through Glenride, and build in public so the
           receipts are visible. Human judgment stays at the top of every
           system I ship &mdash; the machine proposes, the Human decides.
         </p>
@@ -114,7 +114,7 @@ function AboutPage() {
       <div className="reveal mt-14 flex flex-col gap-8 rounded-2xl border border-line bg-paper p-8 sm:p-10 sm:flex-row sm:items-center dark:border-line-dark dark:bg-night-card">
         <img
           src={glenrideLogo}
-          alt="Glenride think tank logo"
+          alt="Glenride logo"
           className="h-28 w-28 shrink-0 rounded-2xl"
           loading="lazy"
         />
@@ -123,13 +123,13 @@ function AboutPage() {
             About Glenride
           </p>
           <p className="mt-4 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl dark:text-cream">
-            Glenride is an independent research and innovation institution. We close the gap between knowledge and application, technological capability and practical results, and human potential and meaningful progress.
+            Glenride is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge.
           </p>
           <p className="mt-4 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
             We bring together research, artificial intelligence, and engineering to investigate complex problems and develop practical solutions. We help businesses and institutions make better decisions, researchers and professionals translate knowledge into application, and entrepreneurs and innovators turn promising ideas into viable products and ventures.
           </p>
           <p className="mt-4 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
-            Pioneering Human and AI Synergy for the Greatest Good. &mdash; D&rsquo;Vaughn House, Founder
+            Make knowledge useful, verifiable, accessible, and valuable. &mdash; D&rsquo;Vaughn House, Founder
           </p>
         </div>
       </div>
