@@ -14,7 +14,7 @@ const { render, routes } = await import(join(root, "dist-ssr", "entry-server.js"
 const { findRoute } = await import(join(root, "src", "lib", "md", "registry.js"));
 
 const titles = {
-  "/": "D'Vaughn House | AI Operations, Research Systems &amp; Applied AI",
+  "/": "D'Vaughn House | Independent Researcher, Inventor &amp; Founder",
   "/work": "Selected Work | D'Vaughn House",
   "/work/pharmaceutical-intelligence": "Building Pharmaceutical Intelligence From Fragmented Public Information | D'Vaughn House",
   "/work/knowledge-infrastructure": "Building Infrastructure for Structured and Verifiable Knowledge | D'Vaughn House",
@@ -26,7 +26,7 @@ const titles = {
   "/resume": "Resume | D'Vaughn House",
   "/donate": "Donate — D'Vaughn House",
   "/patron": "Become a Patron — D'Vaughn House",
-  "/about": "About D'Vaughn House | AI Operations &amp; Research Systems",
+  "/about": "About D'Vaughn House | Independent Researcher, Inventor &amp; Founder",
   "/first-build": "AI Workflow Automation Services | D'Vaughn House",
   "/terms": "Terms of Service — D'Vaughn House",
   "/privacy": "Privacy Policy — D'Vaughn House",

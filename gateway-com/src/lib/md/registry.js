@@ -133,7 +133,7 @@ function homeBody() {
   return [
     "Understand the system. *Build your way out.*",
     "",
-    "Independent AI Orchestrator · Cincinnati, Ohio",
+    "Independent Researcher, Inventor & Founder · Cincinnati, Ohio",
     "",
     ...BIO_PARAS,
     "",
@@ -157,9 +157,9 @@ function aboutBody() {
   return [
     "Built in regulated environments. Building independently now.",
     "",
-    "I am D'Vaughn House, a research and operations professional, independent builder, and founder of [Glenride](https://glenride.com). My background spans 12 years in research operations, where data quality, documentation, process integrity, and accountability are essential.",
+    "I am D'Vaughn House, an independent researcher, inventor, and founder of [Glenride](https://glenride.com). I explore complex problems, investigate how systems work, and build practical solutions that make knowledge more useful. My background spans 12 years in pharmaceutical research operations, where data quality, documentation, process integrity, and accountability are essential.",
     "",
-    "Founder of Glenride, an independent company developing information infrastructure, research intelligence, and practical applications of AI. Independent AI Orchestrator is a secondary descriptor. The primary positioning is AI Operations & Research Systems.",
+    "Glenride is an independent research and invention studio focused on bringing Human intelligence and technology together for the greatest good. This site establishes my credibility. Glenride carries the institutional ambition. The projects demonstrate execution.",
     "",
     "## Professional foundation",
     "",
@@ -540,13 +540,13 @@ export const ROUTES = [
   {
     path: "/",
     mdPath: "/index.md",
-    title: "D'Vaughn House | AI Operations, Research Systems & Applied AI",
+    title: "D'Vaughn House | Independent Researcher, Inventor & Founder",
     summary:
-      "D'Vaughn House, Independent AI Orchestrator in Cincinnati, Ohio. Understand the system. Build your way out.",
+      "D'Vaughn House, independent researcher, inventor, and founder in Cincinnati, Ohio. Researcher. Inventor. Founder.",
     aiSummary:
-      "D'Vaughn House brings 12 years in research operations to AI-assisted systems, information infrastructure, and practical technology products. He is founder of Glenride.",
+      "D'Vaughn House is an independent researcher, inventor, and founder. He explores complex problems and builds practical solutions that make knowledge more useful. Founder of Glenride.",
     description:
-      "Research and operations professional building AI-assisted systems, information infrastructure, and practical technology products. Explore independent projects and professional experience.",
+      "D'Vaughn House is an independent researcher, inventor, and founder who explores complex problems and builds practical solutions that make knowledge more useful. Founder of Glenride.",
     updated: "2026-12-08",
     section: "core",
     render: homeBody,
@@ -554,13 +554,13 @@ export const ROUTES = [
   {
     path: "/about",
     mdPath: "/about.md",
-    title: "About D'Vaughn House | AI Operations & Research Systems",
+    title: "About D'Vaughn House | Independent Researcher, Inventor & Founder",
     summary:
       "Built in regulated environments. Building independently now. Twelve years in research operations and founder of Glenride.",
     aiSummary:
       "About D'Vaughn House: 12 years in research operations, University of Cincinnati, AstraZeneca, and Merck, Airtable systems work, and founder of Glenride.",
     description:
-      "About D'Vaughn House, AI Operations and Research Systems professional and founder of Glenride.",
+      "About D'Vaughn House, independent researcher, inventor, and founder of Glenride.",
     updated: "2026-12-08",
     section: "core",
     render: aboutBody,

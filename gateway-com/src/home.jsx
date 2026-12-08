@@ -203,7 +203,7 @@ export function Motto() {
         <h2 className="ph-motto-text reveal reveal-replay">
           Understand the system. <em>Build your way out.</em>
         </h2>
-        <p className="ph-motto-role reveal reveal-delay reveal-replay">Independent AI Orchestrator &middot; Cincinnati, Ohio</p>
+        <p className="ph-motto-role reveal reveal-delay reveal-replay">Independent Researcher, Inventor &amp; Founder &middot; Cincinnati, Ohio</p>
       </div>
     </section>
   );
@@ -554,7 +554,7 @@ export function PortfolioFooter() {
         </div>
       </div>
       <div className="ph-wrap ph-foot-row">
-        <span>AI Operations | Research Systems | Independent Product Development</span>
+        <span>Independent Researcher | Inventor | Founder</span>
       </div>
       <div className="ph-wrap ph-foot-row">
         <span>Founder of <a href="https://glenride.com">Glenride</a></span>

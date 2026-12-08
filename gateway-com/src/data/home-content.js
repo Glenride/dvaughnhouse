@@ -4,7 +4,7 @@
 import { bioSystemLabels } from "./projects.js";
 
 export const BIO_PARAS = [
-  "I spent 12 years in research operations, where documentation, data quality, and accountability matter. Now I build independently, held to the same standard. The machine proposes. The Human decides.",
-  `Through Glenride, I build information infrastructure and practical AI systems, including ${bioSystemLabels().join(", ")}, so fragmented information becomes structured and verifiable knowledge.`,
-  "Because good engineering too often feels sterile, and good media too often lacks rigor. I create where code, evidence, and story lock together.",
+  "Researcher. Inventor. Founder. I explore complex problems, investigate how systems work, and build practical solutions that make knowledge more useful.",
+  `I am the founder of Glenride, an independent research and invention studio focused on bringing Human intelligence and technology together for the greatest good. Through Glenride I build ${bioSystemLabels().join(", ")}.`,
+  "I spent 12 years in pharmaceutical research operations, where documentation, data quality, and accountability matter. The machine proposes. The Human decides.",
 ];

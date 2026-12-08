@@ -7,11 +7,11 @@ export const SITE = {
   name: "D'Vaughn House",
   url: "https://dvaughnhouse.com",
   description:
-    "Research and operations professional building AI-assisted systems, information infrastructure, and practical technology products. Explore independent projects and professional experience.",
+    "D'Vaughn House is an independent researcher, inventor, and founder who explores complex problems and builds practical solutions that make knowledge more useful. Founder of Glenride.",
   shortDescription:
-    "D'Vaughn House | AI Operations, Research Systems & Applied AI",
+    "D'Vaughn House | Independent Researcher, Inventor & Founder",
   person: "D'Vaughn House",
-  jobTitle: "AI Operations & Research Systems",
+  jobTitle: "Independent Researcher, Inventor & Founder",
   location: "Cincinnati, Ohio",
   contactEmail: "dvaughn@dvaughnhouse.com",
   // Public contact form lives at /contact and on the homepage.

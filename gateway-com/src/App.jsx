@@ -100,7 +100,7 @@ function NotFoundPage() {
 
 function AboutPage() {
   useEffect(() => {
-    document.title = "About D'Vaughn House | AI Operations & Research Systems";
+    document.title = "About D'Vaughn House | Independent Researcher, Inventor & Founder";
     window.scrollTo(0, 0);
   }, []);
   const bodyCls = "text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft";
@@ -114,16 +114,16 @@ function AboutPage() {
       </h1>
       <div className="mt-8 grid gap-8 md:grid-cols-2">
         <p className={bodyCls}>
-          I&rsquo;m D&rsquo;Vaughn House, a research and operations professional, independent builder, and founder of{" "}
+          I&rsquo;m D&rsquo;Vaughn House, an independent researcher, inventor, and founder of{" "}
           <a href="https://glenride.com" className="font-semibold text-sienna-deep underline underline-offset-4 dark:text-sienna">Glenride</a>.
-          My background spans 12 years in research operations, where data quality, documentation, process integrity, and accountability are essential.
+          I explore complex problems, investigate how systems work, and build practical solutions that make knowledge more useful. My background spans 12 years in pharmaceutical research operations, where data quality, documentation, process integrity, and accountability are essential.
         </p>
         <p className={bodyCls}>
           Over time, I became increasingly interested in how technology could make complex work easier to manage and information more accessible. That interest led me into independent product development, workflow automation, information infrastructure, and applied AI. Today, I build systems that connect research, operations, and technology.
         </p>
       </div>
       <p className={`${bodyCls} mt-8 max-w-3xl`}>
-        Founder of <a href="https://glenride.com" className="font-semibold text-sienna-deep underline underline-offset-4 dark:text-sienna">Glenride</a>, an independent company developing information infrastructure, research intelligence, and practical applications of AI. Independent AI Orchestrator remains a secondary descriptor for the work. The primary positioning is AI Operations &amp; Research Systems.
+        Glenride is an independent research and invention studio focused on bringing Human intelligence and technology together for the greatest good. This site establishes my credibility. Glenride carries the institutional ambition. The projects demonstrate execution.
       </p>
 
       <section className="mt-14" aria-labelledby="professional-foundation">
@@ -880,7 +880,7 @@ function Footer() {
           D&rsquo;Vaughn House
         </p>
         <p className="mt-1 text-sm text-ink-soft dark:text-cream-soft">
-          AI Operations | Research Systems | Independent Product Development
+          Independent Researcher | Inventor | Founder
         </p>
         <p className="mt-1 text-sm text-ink-soft dark:text-cream-soft">
           Founder of{" "}
