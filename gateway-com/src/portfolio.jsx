@@ -540,6 +540,11 @@ export function ResumePage() {
             <p className={`${body} mt-2`}>Built a Real World Evidence source-of-truth Airtable for the AstraZeneca Real World Evidence group of more than 30 epidemiologists. The system was built one on one with Airtable. No AI was used on that project.</p>
           </article>
           <article>
+            <h3 className="font-display text-xl font-bold text-ink dark:text-cream">ICON</h3>
+            <p className="text-sm font-semibold text-sienna-deep dark:text-sienna">June 2022 to September 2024</p>
+            <p className={`${body} mt-2`}>Clinical research work with embedded teams.</p>
+          </article>
+          <article>
             <h3 className="font-display text-xl font-bold text-ink dark:text-cream">Clinical Research Assistant, University of Cincinnati Infectious Diseases</h3>
             <p className="text-sm font-semibold text-sienna-deep dark:text-sienna">May 2013 to May 2022</p>
             <p className={`${body} mt-2`}>Clinical research work in a regulated academic medical environment, with responsibility for documentation, data quality, and participant-facing coordination.</p>

@@ -131,7 +131,7 @@ function AboutPage() {
         <h2 id="professional-foundation" className="font-display text-4xl font-bold tracking-tight text-ink dark:text-cream">
           Professional foundation
         </h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           <article className="rounded-2xl border border-line bg-paper p-7 dark:border-line-dark dark:bg-night-card">
             <h3 className="font-display text-xl font-bold text-ink dark:text-cream">University of Cincinnati</h3>
             <p className="mt-2 text-sm font-semibold text-sienna-deep dark:text-sienna">Clinical Research Assistant, Infectious Diseases. May 2013 to May 2022.</p>
@@ -146,6 +146,11 @@ function AboutPage() {
             <h3 className="font-display text-xl font-bold text-ink dark:text-cream">Merck</h3>
             <p className="mt-2 text-sm font-semibold text-sienna-deep dark:text-sienna">Site Management Associate I. November 2023 to September 2024.</p>
             <p className={`${bodyCls} mt-3`}>Research operations responsibility in a regulated clinical research environment.</p>
+          </article>
+          <article className="rounded-2xl border border-line bg-paper p-7 dark:border-line-dark dark:bg-night-card">
+            <h3 className="font-display text-xl font-bold text-ink dark:text-cream">ICON</h3>
+            <p className="mt-2 text-sm font-semibold text-sienna-deep dark:text-sienna">June 2022 to September 2024.</p>
+            <p className={`${bodyCls} mt-3`}>Clinical research work with embedded teams.</p>
           </article>
         </div>
         <p className={`${bodyCls} mt-8 max-w-3xl`}>
