@@ -534,7 +534,7 @@ export function ResumePage() {
           </article>
           <article>
             <h3 className="font-display text-xl font-bold text-ink dark:text-cream">Site Management Associate I, Merck</h3>
-            <p className="text-sm font-semibold text-sienna-deep dark:text-sienna">November 2023 to September 2024</p>
+            <p className="text-sm font-semibold text-sienna-deep dark:text-sienna">November 2023 to October 2024</p>
             <p className={`${body} mt-2`}>Research operations role within a regulated clinical research environment.</p>
           </article>
           <article>
@@ -544,7 +544,7 @@ export function ResumePage() {
           </article>
           <article>
             <h3 className="font-display text-xl font-bold text-ink dark:text-cream">ICON</h3>
-            <p className="text-sm font-semibold text-sienna-deep dark:text-sienna">June 2022 to September 2024</p>
+            <p className="text-sm font-semibold text-sienna-deep dark:text-sienna">June 2022 to October 2024</p>
             <p className={`${body} mt-2`}>Clinical research work with embedded teams.</p>
           </article>
           <article>

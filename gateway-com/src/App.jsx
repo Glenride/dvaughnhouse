@@ -13,7 +13,6 @@ import { AuditPage } from "./audit.jsx";
 import {
   CloseSection,
   CustomCursor,
-  FirstBuildBanner,
   Motto,
   PinnedBio,
   PortfolioFooter,
@@ -147,12 +146,12 @@ function AboutPage() {
           </article>
           <article className="rounded-2xl border border-line bg-paper p-7 dark:border-line-dark dark:bg-night-card">
             <h3 className="font-display text-xl font-bold text-ink dark:text-cream">Merck</h3>
-            <p className="mt-2 text-sm font-semibold text-sienna-deep dark:text-sienna">Site Management Associate I. November 2023 to September 2024.</p>
+            <p className="mt-2 text-sm font-semibold text-sienna-deep dark:text-sienna">Site Management Associate I. November 2023 to October 2024.</p>
             <p className={`${bodyCls} mt-3`}>Research operations responsibility in a regulated clinical research environment.</p>
           </article>
           <article className="rounded-2xl border border-line bg-paper p-7 dark:border-line-dark dark:bg-night-card">
             <h3 className="font-display text-xl font-bold text-ink dark:text-cream">ICON</h3>
-            <p className="mt-2 text-sm font-semibold text-sienna-deep dark:text-sienna">June 2022 to September 2024.</p>
+            <p className="mt-2 text-sm font-semibold text-sienna-deep dark:text-sienna">June 2022 to October 2024.</p>
             <p className={`${bodyCls} mt-3`}>Clinical research work with embedded teams.</p>
           </article>
         </div>
@@ -1102,7 +1101,6 @@ export default function App({ path: propPath } = {}) {
       <CustomCursor />
       <SiteNav />
       <main>
-        <FirstBuildBanner />
         <PortfolioHero />
         <Motto />
         <PinnedBio />
