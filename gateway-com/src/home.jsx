@@ -180,7 +180,7 @@ export function PortfolioHero() {
           </span>
           <span className="ph-wc-body">
             <span className="ph-wc-label">The Work</span>
-            <span className="ph-wc-title">The systems I actually run</span>
+            <span className="ph-wc-title">Building intelligence infrastructure</span>
             <span className="ph-wc-line">
               SpinWave is the database. Pearls is the data framework. ShortageSignal is the first application, and Witness attests the record.
             </span>

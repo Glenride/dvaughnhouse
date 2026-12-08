@@ -139,7 +139,7 @@ function homeBody() {
     "",
     "## The work",
     "",
-    `The systems I actually run: SpinWave is the database. Pearls is the data framework. ShortageSignal is the first application, and Witness attests the record. [See the selected work](${absUrl("/work")}).`,
+    `Building intelligence infrastructure: SpinWave is the database. Pearls is the data framework. ShortageSignal is the first application, and Witness attests the record. [See the selected work](${absUrl("/work")}).`,
     "",
     rooms,
     "",
