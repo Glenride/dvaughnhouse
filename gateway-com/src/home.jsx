@@ -173,7 +173,7 @@ export function PortfolioHero() {
       <div className="ph-hero-shade" aria-hidden="true" />
       <div className="ph-hero-bottom">
         <h1 className="ph-hero-name hero-enter hero-enter-1">D&rsquo;Vaughn House</h1>
-        <a className="ph-work-card hero-enter hero-enter-3" href="#work" aria-label="The Work — see the projects">
+        <a className="ph-work-card hero-enter hero-enter-3" href="/work" aria-label="The Work. See the selected work.">
           <span className="ph-wc-thumb">
             <img src={workThumb} alt="" />
             <span className="ph-wc-new">NEW</span>
@@ -182,7 +182,7 @@ export function PortfolioHero() {
             <span className="ph-wc-label">The Work</span>
             <span className="ph-wc-title">The systems I actually run</span>
             <span className="ph-wc-line">
-              {`${ROOM_PROJECTS.map((r) => r.label).join(", ")} — built in the open.`}
+              SpinWave is the database. Pearls is the data framework. ShortageSignal is the first application, and Witness attests the record.
             </span>
           </span>
           <span className="ph-wc-arrow" aria-hidden="true">
