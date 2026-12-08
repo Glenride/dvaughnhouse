@@ -516,6 +516,9 @@ export function ResumePage() {
       <p className={`${body} mt-6`}>
         Research and operations professional building AI-assisted systems, information infrastructure, and practical technology products. Founder of <a href="https://glenride.com" className={textLink}>Glenride</a>. Cincinnati, Ohio.
       </p>
+      <p className={`${body} mt-4`}>
+        I worked at AstraZeneca and Merck, two of the largest pharmaceutical companies in the world.
+      </p>
       <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
         <a href="/contact" className={textLink}>Contact</a>
         <a href="https://www.linkedin.com/in/dvaughnhouse" className={textLink}>LinkedIn</a>

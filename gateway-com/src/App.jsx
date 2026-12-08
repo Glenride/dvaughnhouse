@@ -131,6 +131,9 @@ function AboutPage() {
         <h2 id="professional-foundation" className="font-display text-4xl font-bold tracking-tight text-ink dark:text-cream">
           Professional foundation
         </h2>
+        <p className={`${bodyCls} mt-4 max-w-3xl`}>
+          I worked at AstraZeneca and Merck, two of the largest pharmaceutical companies in the world.
+        </p>
         <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           <article className="rounded-2xl border border-line bg-paper p-7 dark:border-line-dark dark:bg-night-card">
             <h3 className="font-display text-xl font-bold text-ink dark:text-cream">University of Cincinnati</h3>
