@@ -16,7 +16,7 @@
 // is never rendered here, and no counts from it are ever stated.
 import { SITE } from "./site.js";
 import { absUrl, mdPage, mdTable, tokenCount } from "./format.js";
-import { PROJECTS, PROJECT_CARD_PROJECTS, projectById } from "../../data/projects.js";
+import { PROJECTS, PROJECT_CARD_PROJECTS, ROOM_PROJECTS, projectById } from "../../data/projects.js";
 import { BIO_PARAS } from "../../data/home-content.js";
 import {
   ARCHIVE_PROJECTS,
@@ -126,50 +126,30 @@ function architectureBody() {
 }
 
 function homeBody() {
+  const rooms = ROOM_PROJECTS.map(
+    (r) =>
+      `### ${r.label}\n\n${r.status}\n\n${r.line || ""}\n\n[${r.btn}](${r.href})`,
+  ).join("\n\n");
   return [
-    "Research Operations | Applied AI | Systems Development",
+    "Understand the system. *Build your way out.*",
     "",
-    "AI Operations & Research Systems",
-    "",
-    "I build systems that make complex work easier to understand, verify, and execute.",
-    "",
-    "I bring together research operations, systems thinking, and applied AI to solve problems involving fragmented information and complex workflows. I bring 12 years in research operations to independent technology products and AI-assisted systems.",
-    "",
-    "Understand the system. Build your way out.",
-    "",
-    "## Professional capabilities",
-    "",
-    ...CAPABILITIES.map((item) => `### ${item.title}
-
-${item.body}`),
-    "",
-    "## Selected work",
-    "",
-    ...CASE_STUDIES.map((item) => `### ${item.title}
-
-Status: ${item.status}
-
-${item.summary}
-
-[Explore case study](${absUrl(`/work/${item.slug}`)})`),
-    "",
-    "## Professional background",
-    "",
-    "Built in regulated environments. Building independently now. My professional foundation comes from 12 years in research operations.",
+    "Independent AI Orchestrator · Cincinnati, Ohio",
     "",
     ...BIO_PARAS,
     "",
-    "## Working philosophy",
+    "## The work",
     "",
-    "The machine proposes. The Human decides. Technology should expand Human capacity, not replace Human responsibility.",
+    `The systems I actually run: ${ROOM_PROJECTS.map((r) => r.label).join(", ")} — built in the open.`,
     "",
-    "## Glenride",
+    rooms,
     "",
-    architectureBody(),
+    "## Keep building with intention",
     "",
-    "## Contact",
+    "The tools keep getting faster at generating. Deciding what deserves to exist, and how it feels, stays Human. If a system of yours needs building or proving, start with one conversation.",
     "",
-    `Start a conversation at ${absUrl("/contact")}. Topics include ${CONTACT_TOPICS.map((topic) => topic.label).join(", ")}.`,
+    `Contact: ${SITE.contactEmail}. The contact form is on the homepage and at ${absUrl("/contact")}; topics include ${CONTACT_TOPICS.map((topic) => topic.label).join(", ")}.`,
+    "",
+    "Founder of [Glenride](https://glenride.com). Selected work and case studies are at " + absUrl("/work") + ".",
   ].join("\n");
 }
 
@@ -553,7 +533,7 @@ export const ROUTES = [
     mdPath: "/index.md",
     title: "D'Vaughn House | AI Operations, Research Systems & Applied AI",
     summary:
-      "AI Operations and Research Systems. D'Vaughn House builds systems that make complex work easier to understand, verify, and execute.",
+      "D'Vaughn House, Independent AI Orchestrator in Cincinnati, Ohio. Understand the system. Build your way out.",
     aiSummary:
       "D'Vaughn House brings 12 years in research operations to AI-assisted systems, information infrastructure, and practical technology products. He is founder of Glenride.",
     description:

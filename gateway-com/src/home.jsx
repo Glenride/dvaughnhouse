@@ -148,7 +148,7 @@ export function CustomCursor() {
 
 export function FirstBuildBanner() {
   return (
-    <div className="bg-sienna-deep text-paper">
+    <div className="bg-sienna-deep pt-24 text-paper">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 py-3 text-left lg:px-8">
         <p className="text-sm font-semibold">
           The First Build: build the capacity before you need it.
@@ -203,7 +203,7 @@ export function Motto() {
         <h2 className="ph-motto-text reveal reveal-replay">
           Understand the system. <em>Build your way out.</em>
         </h2>
-        <p className="ph-motto-role reveal reveal-delay reveal-replay">AI Operations &amp; Research Systems &middot; Cincinnati, Ohio</p>
+        <p className="ph-motto-role reveal reveal-delay reveal-replay">Independent AI Orchestrator &middot; Cincinnati, Ohio</p>
       </div>
     </section>
   );
@@ -464,6 +464,7 @@ export function CloseSection({
             conversation.
           </p>
         )}
+        <span className="ph-email-pill">dvaughn@dvaughnhouse.com</span>
         <form className="ph-contact-form" onSubmit={submit}>
           <div className="ph-form-row">
             <div className="ph-form-field">

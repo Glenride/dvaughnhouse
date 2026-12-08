@@ -14,8 +14,11 @@ import {
   CloseSection,
   CustomCursor,
   FirstBuildBanner,
+  Motto,
   PinnedBio,
   PortfolioFooter,
+  PortfolioHero,
+  WorkRooms,
 } from "./home.jsx";
 import {
   ArchitectureDiagram,
@@ -23,8 +26,6 @@ import {
   CaseStudyPage,
   ContactPage,
   InsightsPage,
-  PortfolioHomeClose,
-  PortfolioHomeSections,
   ResumePage,
   WorkPage,
 } from "./portfolio.jsx";
@@ -1094,15 +1095,12 @@ export default function App({ path: propPath } = {}) {
       <CustomCursor />
       <SiteNav />
       <main>
-        <PortfolioHomeSections />
-        <PinnedBio />
         <FirstBuildBanner />
-        <PortfolioHomeClose />
-        <CloseSection
-          heading="Let's talk about what needs building."
-          intro="I welcome conversations with Humans working on difficult operational problems, AI implementation, research systems, information infrastructure, and technology products. Whether you are building a company, improving an existing operation, or exploring a new approach to a complex problem, I would be interested in hearing about it."
-          defaultTopic="ai-operations"
-        />
+        <PortfolioHero />
+        <Motto />
+        <PinnedBio />
+        <WorkRooms />
+        <CloseSection />
       </main>
       <PortfolioFooter />
     </div>
