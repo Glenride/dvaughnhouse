@@ -98,7 +98,7 @@ export function ThoughtsPage() {
           Everything here runs on one principle: proof, not promises.
         </h2>
         <p className="mt-6 max-w-3xl text-lg leading-[1.75] text-ink-soft dark:text-cream-soft">
-          This site is the gateway to my work as an independent AI orchestrator — one door into Glenride&rsquo;s investigations, the SpinWave scholarly commons, and the store. It&rsquo;s for anyone who wants proof, not promises: plain-language research and AI systems built in the open, verified before asserted.
+          This site is the professional home for my work in AI Operations and Research Systems. It connects to Glenride, SpinWave, and the wider body of independent work. It&rsquo;s for anyone who wants proof, not promises: plain-language research and AI systems built in the open, verified before asserted.
         </p>
       </section>
 
@@ -160,7 +160,7 @@ export function ThoughtsPage() {
           Three stages, one loop.
         </h2>
         <p className="mt-6 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
-          The AI chief-of-staff OS does the work &mdash; directed, logged, verified. Glenride attests it &mdash; signed proof that it happened as claimed. SpinWave publishes the best of it &mdash; a library where knowledge isn&rsquo;t just free, it&rsquo;s proven. Every attestation makes the next one stronger.
+          The AI chief-of-staff OS does the work &mdash; directed, logged, verified. Glenride attests it &mdash; signed proof that it happened as claimed. SpinWave publishes the best of it &mdash; a library where knowledge is structured and proven. Every attestation makes the next one stronger.
         </p>
         <div className="reveal mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
           {STAGES.map((s) => (
@@ -190,7 +190,7 @@ export function ThoughtsPage() {
           ))}
         </div>
         <p className="mt-10 text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
-          All published free, in plain language.
+          All published in plain language.
         </p>
       </section>
 
@@ -219,7 +219,7 @@ export function ThoughtsPage() {
         </div>
         <p className="mt-10">
           <a
-            href="/#contact"
+            href="/contact"
             className="inline-flex items-center rounded-full bg-sienna px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-sienna-deep hover:text-paper"
           >
             Start a conversation

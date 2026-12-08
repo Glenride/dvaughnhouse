@@ -74,7 +74,7 @@ export function TestimonialsPage() {
   return (
     <div className="mx-auto max-w-2xl px-6 py-16 sm:py-20 lg:px-8">
       <p className="font-mono text-xs uppercase tracking-widest text-sienna-deep dark:text-sienna">
-        D&rsquo;Vaughn House — Independent AI Orchestrator, Cincinnati, Ohio
+        D&rsquo;Vaughn House. AI Operations &amp; Research Systems, Cincinnati, Ohio.
       </p>
       <h1 className="mt-4 font-display text-5xl font-extrabold tracking-tight text-ink sm:text-6xl dark:text-cream">
         Share your experience.

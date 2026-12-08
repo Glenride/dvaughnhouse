@@ -53,12 +53,14 @@ const NOT_FOUND_HTML =
   "<ul>" +
   '<li><a href="/">Home</a></li>' +
   '<li><a href="/about">About</a></li>' +
+  '<li><a href="/work">Work</a></li>' +
+  '<li><a href="/insights">Insights</a></li>' +
   '<li><a href="/projects">Projects</a></li>' +
   '<li><a href="/thoughts">Thoughts</a></li>' +
   '<li><a href="/first-build">The First Build</a></li>' +
   '<li><a href="/donate">Donate</a></li>' +
   "</ul>" +
-  '<p>Looking for something else? <a href="/#contact">Send a message through the contact form</a>.</p>' +
+  '<p>Looking for something else? <a href="/contact">Send a message through the contact form</a>.</p>' +
   "</main></body></html>";
 
 // Direct request for a prerendered file: /index.html, or

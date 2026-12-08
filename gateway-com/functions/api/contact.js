@@ -14,7 +14,7 @@
  * public, rate-limited, and honeypot-protected.
  */
 
-const TOPICS = ["partnership", "first-build", "research", "press", "speaking", "audit", "other"];
+const TOPICS = ["ai-operations", "research-information-systems", "product-development", "consulting", "strategic-partnerships", "employment", "partnership", "first-build", "research", "press", "speaking", "audit", "other"];
 const RATE_LIMIT_MAX = 5; // submissions per IP per hour
 const NOTIFY_TO = "dvaughnhouse@gmail.com";
 const NOTIFY_FROM = "contact@dvaughnhouse.com";
@@ -69,6 +69,7 @@ export async function onRequestPost({ request, env }) {
 
   const name = String(body.name || "").trim();
   const email = String(body.email || "").trim().toLowerCase();
+  const organization = String(body.organization || "").trim();
   const topic = String(body.topic || "").trim();
   const message = String(body.message || "").trim();
 
@@ -77,6 +78,9 @@ export async function onRequestPost({ request, env }) {
   }
   if (!isValidEmail(email) || email.length > 254) {
     return json({ ok: false, error: "invalid_email" }, 400, cors);
+  }
+  if (organization.length > 150) {
+    return json({ ok: false, error: "invalid_organization" }, 400, cors);
   }
   if (!TOPICS.includes(topic)) {
     return json({ ok: false, error: "invalid_topic" }, 400, cors);
@@ -110,10 +114,13 @@ export async function onRequestPost({ request, env }) {
     ).bind(ip, now.toISOString()).run();
   }
 
+  const storedMessage = organization
+    ? `Organization: ${organization}\n\n${message}`
+    : message;
   const ua = (request.headers.get("User-Agent") || "").slice(0, 300);
   await env.DB.prepare(
     "INSERT INTO contacts (name, email, topic, message, ip, user_agent) VALUES (?, ?, ?, ?, ?, ?)"
-  ).bind(name, email, topic, message, ip, ua).run();
+  ).bind(name, email, topic, storedMessage, ip, ua).run();
 
   // Email ping: best-effort. The D1 record above is the source of truth;
   // a failed send never fails the submission.
@@ -132,6 +139,7 @@ export async function onRequestPost({ request, env }) {
           text:
             `Name: ${name}\n` +
             `Email: ${email}\n` +
+            `Organization: ${organization || "(not given)"}\n` +
             `Topic: ${topic}\n` +
             `IP: ${ip}\n\n` +
             `${message}`,

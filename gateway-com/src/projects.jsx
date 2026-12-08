@@ -15,7 +15,7 @@ import { ARROW, PROJECT_ICONS } from "./data/projectIcons.jsx";
 
 export function ProjectsPage() {
   useEffect(() => {
-    document.title = "Projects — D'Vaughn House";
+    document.title = "Projects | D'Vaughn House";
     window.scrollTo(0, 0);
   }, []);
 
@@ -28,6 +28,9 @@ export function ProjectsPage() {
         <h1 className="mt-4 font-display text-5xl font-extrabold tracking-tight text-ink sm:text-6xl dark:text-cream">
           What I&rsquo;m building.
         </h1>
+        <p className="mt-6 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
+          Selected case studies live under <a href="/work" className="font-semibold text-sienna-deep underline underline-offset-4 dark:text-sienna">Work</a>. Older and experimental builds are preserved in the <a href="/projects/archive" className="font-semibold text-sienna-deep underline underline-offset-4 dark:text-sienna">archive</a>.
+        </p>
       </div>
       <div className="ph-work-gap">
         {PROJECT_CARD_PROJECTS.map((room) => (
@@ -39,7 +42,7 @@ export function ProjectsPage() {
                   <h2>{room.label}</h2>
                   <p className="ph-one-line">{room.line}</p>
                   <div className="ph-room-actions">
-                    <a className="ph-room-btn" href={room.href} target="_blank" rel="noopener">
+                    <a className="ph-room-btn" href={room.href} {...(room.href.startsWith("https://") ? { target: "_blank", rel: "noopener" } : {})}>
                       {room.btn} {ARROW}
                     </a>
                   </div>

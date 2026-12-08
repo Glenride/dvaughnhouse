@@ -4,7 +4,7 @@
 import { bioSystemLabels } from "./projects.js";
 
 export const BIO_PARAS = [
-  "I spent nearly 12 years running regulated clinical research: data, protocols, proof. Now I build independently: systems, software, and stories, held to the same standard. The machine proposes. The Human decides.",
-  `I’m building Glenride into a company of one that ships real systems (${bioSystemLabels().join(", ")}) and the media that explains them, so the work outlives the pitch.`,
+  "I spent 12 years in research operations, where documentation, data quality, and accountability matter. Now I build independently, held to the same standard. The machine proposes. The Human decides.",
+  `Through Glenride, I build information infrastructure and practical AI systems, including ${bioSystemLabels().join(", ")}, so fragmented information becomes structured and verifiable knowledge.`,
   "Because good engineering too often feels sterile, and good media too often lacks rigor. I create where code, evidence, and story lock together.",
 ];

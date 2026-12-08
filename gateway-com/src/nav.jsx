@@ -14,12 +14,21 @@ const AUTH_ERROR_TEXT = {
 // and mobile alike — Donate stands out in sienna. `base` is "" on the
 // homepage (anchors stay local) and "/" on subpages (anchors become
 // absolute, e.g. /#contact).
-const MENU = [
+const PRIMARY_MENU = [
   { label: "Home", href: "HOME" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Insights", href: "/insights" },
+  { label: "Glenride", href: "https://glenride.com" },
+  { label: "Contact", href: "/contact" },
+];
+
+const MENU = [
+  ...PRIMARY_MENU,
   { label: "Projects", href: "/projects" },
   { label: "Thoughts", href: "/thoughts" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Archive", href: "/projects/archive" },
+  { label: "Resume", href: "/resume" },
   { label: "Donate", href: "/donate", accent: true },
   { label: "Patron", href: "/patron" },
   { label: "First Build", href: "/first-build" },
@@ -66,7 +75,7 @@ export function SiteNav({ base = "" }) {
   // Absolute paths (e.g. /about) must not be prefixed with base, or "/" + "/about" becomes "//about" (a hostname, not a page).
   const navHref = (href) => {
     if (href === "HOME") return homeHref;
-    return href.startsWith("/") ? href : `${base}${href}`;
+    return href.startsWith("/") || href.startsWith("https://") ? href : `${base}${href}`;
   };
   const linkCls =
     "text-sm font-medium text-ink-soft underline-offset-4 transition-colors hover:text-ink hover:underline dark:text-cream-soft dark:hover:text-cream";
@@ -78,7 +87,12 @@ export function SiteNav({ base = "" }) {
         <a href={homeHref} className="leading-none" aria-label="D'Vaughn House — home">
           <img src={houseMark} alt="D'Vaughn House — home" className="h-[26px] w-[26px] rounded-full" />
         </a>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary">
+          {PRIMARY_MENU.map((item) => (
+            <a key={item.label} href={navHref(item.href)} className={linkCls}>
+              {item.label}
+            </a>
+          ))}
           <button
             type="button"
             ref={menuButtonRef}
@@ -96,13 +110,13 @@ export function SiteNav({ base = "" }) {
             </a>
           ) : (
             <a href="/auth/login" className={linkCls}>
-              Sign in with Albert Pass
+              Sign in
             </a>
           )}
         </nav>
         <button
           ref={hamburgerRef}
-          className="rounded-full p-2 text-ink transition-colors hover:bg-paper-deep md:hidden dark:text-cream dark:hover:bg-night-card"
+          className="rounded-full p-2 text-ink transition-colors hover:bg-paper-deep lg:hidden dark:text-cream dark:hover:bg-night-card"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label="Toggle navigation menu"
@@ -129,7 +143,7 @@ export function SiteNav({ base = "" }) {
                 </a>
               </li>
             ))}
-            <li className="md:hidden">
+            <li className="lg:hidden">
               {sessionEmail ? (
                 <>
                   <span className="block text-base font-medium text-ink dark:text-cream">Signed in</span>
@@ -139,7 +153,7 @@ export function SiteNav({ base = "" }) {
                 </>
               ) : (
                 <a href="/auth/login" onClick={() => setOpen(false)} className="block text-base font-medium text-ink dark:text-cream">
-                  Sign in with Albert Pass
+                  Sign in
                 </a>
               )}
             </li>

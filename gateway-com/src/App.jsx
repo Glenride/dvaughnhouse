@@ -14,12 +14,20 @@ import {
   CloseSection,
   CustomCursor,
   FirstBuildBanner,
-  Motto,
   PinnedBio,
   PortfolioFooter,
-  PortfolioHero,
-  WorkRooms,
 } from "./home.jsx";
+import {
+  ArchitectureDiagram,
+  ArchivePage,
+  CaseStudyPage,
+  ContactPage,
+  InsightsPage,
+  PortfolioHomeClose,
+  PortfolioHomeSections,
+  ResumePage,
+  WorkPage,
+} from "./portfolio.jsx";
 import { projectById } from "./data/projects.js";
 import {
   DONATION_ADDRESS,
@@ -46,6 +54,8 @@ function NotFoundPage() {
   const links = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
+    { label: "Work", href: "/work" },
+    { label: "Insights", href: "/insights" },
     { label: "Projects", href: "/projects" },
     { label: "Thoughts", href: "/thoughts" },
     { label: "The First Build", href: "/first-build" },
@@ -77,7 +87,7 @@ function NotFoundPage() {
       <p className="mt-10 text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
         Looking for something else?{" "}
         <a
-          href="/#contact"
+          href="/contact"
           className="font-semibold text-sienna-deep underline underline-offset-4 transition-colors hover:text-ink dark:text-sienna dark:hover:text-cream"
         >
           Send a message through the contact form
@@ -89,66 +99,101 @@ function NotFoundPage() {
 }
 
 function AboutPage() {
+  useEffect(() => {
+    document.title = "About D'Vaughn House | AI Operations & Research Systems";
+    window.scrollTo(0, 0);
+  }, []);
+  const bodyCls = "text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft";
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-8">
-      <h1 className="font-display text-5xl font-extrabold tracking-tight text-ink sm:text-6xl dark:text-cream">
-        Built in regulated rooms. Building outside them now.
+      <p className="font-mono text-xs font-bold uppercase tracking-widest text-sienna-deep dark:text-sienna">
+        About D&rsquo;Vaughn House
+      </p>
+      <h1 className="mt-4 max-w-4xl font-display text-5xl font-extrabold tracking-tight text-ink sm:text-6xl dark:text-cream">
+        Built in regulated environments. Building independently now.
       </h1>
       <div className="mt-8 grid gap-8 md:grid-cols-2">
-        <p className="text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
-          For over a decade I managed data pipelines and regulatory compliance
-          for clinical trials &mdash; first at the University of Cincinnati, then at
-          AstraZeneca and Merck. That work taught me two things: how to run
-          systems where mistakes have consequences, and how much good work
-          dies inside bureaucracy.
+        <p className={bodyCls}>
+          I&rsquo;m D&rsquo;Vaughn House, a research and operations professional, independent builder, and founder of{" "}
+          <a href="https://glenride.com" className="font-semibold text-sienna-deep underline underline-offset-4 dark:text-sienna">Glenride</a>.
+          My background spans 12 years in research operations, where data quality, documentation, process integrity, and accountability are essential.
         </p>
-        <p className="text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
-          Today I operate as an independent AI orchestrator. I design
-          agentic systems that run on hardware I own, publish research
-          through Glenride, and build in public so the
-          receipts are visible. Human judgment stays at the top of every
-          system I ship &mdash; the machine proposes, the Human decides.
+        <p className={bodyCls}>
+          Over time, I became increasingly interested in how technology could make complex work easier to manage and information more accessible. That interest led me into independent product development, workflow automation, information infrastructure, and applied AI. Today, I build systems that connect research, operations, and technology.
         </p>
       </div>
+      <p className={`${bodyCls} mt-8 max-w-3xl`}>
+        Founder of <a href="https://glenride.com" className="font-semibold text-sienna-deep underline underline-offset-4 dark:text-sienna">Glenride</a>, an independent company developing information infrastructure, research intelligence, and practical applications of AI. Independent AI Orchestrator remains a secondary descriptor for the work. The primary positioning is AI Operations &amp; Research Systems.
+      </p>
 
-      <div className="reveal mt-14 flex flex-col gap-8 rounded-2xl border border-line bg-paper p-8 sm:p-10 sm:flex-row sm:items-center dark:border-line-dark dark:bg-night-card">
-        <img
-          src={glenrideLogo}
-          alt="Glenride logo"
-          className="h-28 w-28 shrink-0 rounded-2xl"
-          loading="lazy"
-        />
-        <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-sienna-deep dark:text-sienna">
-            About Glenride
+      <section className="mt-14" aria-labelledby="professional-foundation">
+        <h2 id="professional-foundation" className="font-display text-4xl font-bold tracking-tight text-ink dark:text-cream">
+          Professional foundation
+        </h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <article className="rounded-2xl border border-line bg-paper p-7 dark:border-line-dark dark:bg-night-card">
+            <h3 className="font-display text-xl font-bold text-ink dark:text-cream">University of Cincinnati</h3>
+            <p className="mt-2 text-sm font-semibold text-sienna-deep dark:text-sienna">Clinical Research Assistant, Infectious Diseases. May 2013 to May 2022.</p>
+            <p className={`${bodyCls} mt-3`}>Clinical research work in a regulated academic medical environment.</p>
+          </article>
+          <article className="rounded-2xl border border-line bg-paper p-7 dark:border-line-dark dark:bg-night-card">
+            <h3 className="font-display text-xl font-bold text-ink dark:text-cream">ICON contract</h3>
+            <p className="mt-2 text-sm font-semibold text-sienna-deep dark:text-sienna">Senior Clinical Research Coordinator. June 2022 to October 2023.</p>
+            <p className={`${bodyCls} mt-3`}>Built a Real World Evidence source-of-truth Airtable for a global pharma sponsor group of more than 30 epidemiologists. The work was built one on one with Airtable, with no AI used on that project.</p>
+          </article>
+          <article className="rounded-2xl border border-line bg-paper p-7 dark:border-line-dark dark:bg-night-card">
+            <h3 className="font-display text-xl font-bold text-ink dark:text-cream">ICON contract at Merck</h3>
+            <p className="mt-2 text-sm font-semibold text-sienna-deep dark:text-sienna">Site Management Associate I. November 2023 to September 2024.</p>
+            <p className={`${bodyCls} mt-3`}>Research operations responsibility in a regulated clinical research environment.</p>
+          </article>
+        </div>
+        <p className={`${bodyCls} mt-8 max-w-3xl`}>
+          For most of that time I worked as a coordinator. The principal investigator and research manager ran operations. My research operations responsibility came at Merck. That distinction matters because accurate roles produce accurate systems.
+        </p>
+        <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          <a href="/resume" className="font-semibold text-sienna-deep underline underline-offset-4 dark:text-sienna">Read the resume</a>
+          <a href="https://www.linkedin.com/in/dvaughnhouse" className="font-semibold text-sienna-deep underline underline-offset-4 dark:text-sienna">Connect on LinkedIn</a>
+          <a href="/work" className="font-semibold text-sienna-deep underline underline-offset-4 dark:text-sienna">Explore selected work</a>
+        </p>
+      </section>
+
+      <div className="mt-14 grid gap-8 lg:grid-cols-2 lg:items-start">
+        <div className="rounded-2xl border border-line bg-paper p-8 sm:p-10 dark:border-line-dark dark:bg-night-card">
+          <img src={glenrideLogo} alt="Glenride logo" className="h-24 w-24 rounded-2xl" loading="lazy" />
+          <p className="mt-6 font-mono text-xs uppercase tracking-widest text-sienna-deep dark:text-sienna">The independent builder</p>
+          <p className={`${bodyCls} mt-4`}>
+            Glenride gives me an environment to investigate problems, develop products, test ideas, and apply what I have learned across research, operations, and technology.
           </p>
-          <p className="mt-4 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl dark:text-cream">
-            Glenride is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge.
+          <p className={`${bodyCls} mt-4`}>
+            I approach independent development as a practical discipline. Identify a real problem. Understand the system around it. Build an appropriate solution. Examine whether the result actually works.
           </p>
-          <p className="mt-4 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
-            We bring together research, artificial intelligence, and engineering to investigate complex problems and develop practical solutions. We help businesses and institutions make better decisions, researchers and professionals translate knowledge into application, and entrepreneurs and innovators turn promising ideas into viable products and ventures.
-          </p>
-          <p className="mt-4 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
-            Make knowledge useful, verifiable, accessible, and valuable. &mdash; D&rsquo;Vaughn House, Founder
+          <p className={`${bodyCls} mt-4`}>
+            Make knowledge useful, verifiable, accessible, and valuable. D&rsquo;Vaughn House, Founder.
           </p>
         </div>
+        <ArchitectureDiagram />
       </div>
+
+      <section className="mt-14" aria-labelledby="working-philosophy">
+        <h2 id="working-philosophy" className="font-display text-4xl font-bold tracking-tight text-ink dark:text-cream">
+          The machine proposes. The Human decides.
+        </h2>
+        <p className={`${bodyCls} mt-5 max-w-3xl`}>
+          I believe technology should expand Human capacity. Automation is useful when it makes work more consistent, information more accessible, and decisions better informed. Efficiency alone is not enough. Systems should be understandable. Evidence should be traceable. Responsibility should remain clear.
+        </p>
+        <p className={`${bodyCls} mt-4 max-w-3xl`}>
+          Understand the system. Build your way out.
+        </p>
+      </section>
 
       <h2 className="mt-14 font-display text-4xl font-bold tracking-tight text-ink dark:text-cream">
         The five pillars
       </h2>
-      <div className="reveal mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {PILLARS.map((p) => (
-          <div
-            key={p.title}
-            className="rounded-2xl border border-line bg-paper p-7 dark:border-line-dark dark:bg-night-card"
-          >
-            <h3 className="font-display text-lg font-bold tracking-tight text-ink dark:text-cream">
-              {p.title}
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft dark:text-cream-soft">
-              {p.body}
-            </p>
+      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {PILLARS.map((pillar) => (
+          <div key={pillar.title} className="rounded-2xl border border-line bg-paper p-7 dark:border-line-dark dark:bg-night-card">
+            <h3 className="font-display text-lg font-bold tracking-tight text-ink dark:text-cream">{pillar.title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft dark:text-cream-soft">{pillar.body}</p>
           </div>
         ))}
       </div>
@@ -193,7 +238,7 @@ function DonatePage() {
             </h1>
             <p className="mt-6 text-[1.0625rem] leading-[1.7] text-cream/85">
               Fund independent investigation into the systems that touch your health,
-              your work, and your future — and keep the findings free for everyone.
+              your work, and your future — and keep the findings public.
             </p>
             <div className="mt-8">
               <a
@@ -223,7 +268,7 @@ function DonatePage() {
             Where does my donation go?
           </h2>
           <p className="mt-4 max-w-3xl">
-            Straight to independent work. Donations fund Glenride&rsquo;s investigations — drug-shortage research, supply-chain analysis, plain-language publishing — plus the infrastructure that keeps everything free to read. They don&rsquo;t buy influence over findings, equity, tokens, or returns. The address is a 1-of-1 Safe on Base, controlled by my own wallet, and every investigation is published whether the conclusions are convenient or not.
+            Straight to independent work. Donations fund Glenride&rsquo;s investigations — drug-shortage research, supply-chain analysis, plain-language publishing — plus the infrastructure that keeps everything public to read. They don&rsquo;t buy influence over findings, equity, tokens, or returns. The address is a 1-of-1 Safe on Base, controlled by my own wallet, and every investigation is published whether the conclusions are convenient or not.
           </p>
         </section>
 
@@ -241,7 +286,7 @@ function DonatePage() {
               </li>
               <li>
                 <strong className="font-semibold text-ink dark:text-cream">Research that stays public.</strong>{" "}
-                Findings go out in plain language, free to read. Your support is
+                Findings go out in plain language for public reading. Your support is
                 what keeps it that way — no paywall, no gatekeeper.
               </li>
               <li>
@@ -325,7 +370,7 @@ function DonatePage() {
           <p className="mt-3">
             If you&rsquo;d rather support the work commercially, reach out
             through the{" "}
-            <a href="/#contact" className="font-semibold text-sienna-deep underline underline-offset-4 transition-colors hover:text-ink dark:text-sienna dark:hover:text-cream">
+            <a href="/contact" className="font-semibold text-sienna-deep underline underline-offset-4 transition-colors hover:text-ink dark:text-sienna dark:hover:text-cream">
               contact form
             </a>
             .
@@ -586,7 +631,7 @@ function FirstBuildPage() {
         </a>
       </div>
       <p className="mt-5 text-sm text-ink-soft dark:text-cream-soft">
-        Free, 20 minutes. The build runs {FIRST_BUILD_RANGE}, fixed quote
+        20 minutes. The build runs {FIRST_BUILD_RANGE}, fixed quote
         in writing before you pay anything.
       </p>
       <div className="mt-12 overflow-hidden rounded-2xl border border-line dark:border-line-dark">
@@ -741,7 +786,7 @@ function FirstBuildPage() {
             What if the fit call says no?
           </summary>
           <p className="mt-3 text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
-            No engagement, no charge. The fit call is free. If the job is
+            No engagement, no charge. The fit call carries no charge. If the job is
             not a fit on Day 1, you get a full refund before any building
             starts.
           </p>
@@ -762,10 +807,10 @@ function FirstBuildPage() {
         Who you&rsquo;d be working with
       </h2>
       <p className="mt-4 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
-        D&rsquo;Vaughn House spent nearly 12 years in clinical research
-        operations at the University of Cincinnati, AstraZeneca, and Merck,
-        where work had to pass audit the first time. That&rsquo;s the
-        standard your system is built to.
+        D&rsquo;Vaughn House brings 12 years in research operations,
+        including University of Cincinnati clinical research and ICON
+        contract roles, where work had to pass audit the first time.
+        That is the standard your system is built to.
       </p>
       <p className="mt-4 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
         Built in Cincinnati, Ohio. In person across the Tri-State, remote
@@ -778,7 +823,7 @@ function FirstBuildPage() {
         defaultTopic="first-build"
       />
       <p className="mt-12 text-sm text-ink-soft dark:text-cream-soft">
-        D&rsquo;Vaughn House — Independent AI Orchestrator, Cincinnati, Ohio
+        D&rsquo;Vaughn House. AI Operations &amp; Research Systems, Cincinnati, Ohio.
       </p>
     </div>
   );
@@ -792,10 +837,15 @@ function Footer() {
           <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
             {[
               { label: "Home", href: "/" },
+              { label: "Work", href: "/work" },
+              { label: "About", href: "/about" },
+              { label: "Insights", href: "/insights" },
+              { label: "Contact", href: "/contact" },
+              { label: "Glenride", href: "https://glenride.com" },
+              { label: "LinkedIn", href: "https://www.linkedin.com/in/dvaughnhouse" },
+              { label: "Resume", href: "/resume" },
               { label: "Projects", href: "/projects" },
               { label: "Thoughts", href: "/thoughts" },
-              { label: "About", href: "/about" },
-              { label: "Contact", href: "/#contact" },
             ].map((item) => (
               <a
                 key={item.href}
@@ -819,6 +869,19 @@ function Footer() {
             </a>
           </nav>
         </div>
+        <p className="mt-6 text-sm font-semibold text-ink dark:text-cream">
+          D&rsquo;Vaughn House
+        </p>
+        <p className="mt-1 text-sm text-ink-soft dark:text-cream-soft">
+          AI Operations | Research Systems | Independent Product Development
+        </p>
+        <p className="mt-1 text-sm text-ink-soft dark:text-cream-soft">
+          Founder of{" "}
+          <a href="https://glenride.com" className="font-semibold text-sienna-deep underline underline-offset-4 dark:text-sienna">
+            Glenride
+          </a>
+          . Explore Glenride at glenride.com.
+        </p>
         <div className="mt-6 flex flex-col gap-4 border-t border-line pt-6 dark:border-line-dark sm:flex-row sm:items-center sm:justify-between">
           <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Legal">
             <a
@@ -843,7 +906,7 @@ function Footer() {
           Token and market content is educational only.
         </p>
         <p className="mt-2 text-[11px] leading-relaxed text-ink-soft dark:text-cream-soft">
-          Content updated: November 23, 2026.
+          Content updated: December 8, 2026.
         </p>
       </div>
     </footer>
@@ -864,6 +927,14 @@ export default function App({ path: propPath } = {}) {
   const isProjects = path.startsWith("/projects");
   const isTestimonials = path.startsWith("/testimonials");
   const isAudit = path.startsWith("/audit");
+  const cleanPath = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+  const workSlug = cleanPath.startsWith("/work/") ? cleanPath.slice("/work/".length) : null;
+  const isWork = cleanPath === "/work";
+  const isCaseStudy = ["pharmaceutical-intelligence", "knowledge-infrastructure", "ai-operations", "product-development"].includes(workSlug);
+  const isInsights = cleanPath === "/insights";
+  const isContact = cleanPath === "/contact";
+  const isArchive = cleanPath === "/projects/archive";
+  const isResume = cleanPath === "/resume";
   const isNotFound = path === "/404" || path === "/404/";
   if (isNotFound) {
     return (
@@ -932,6 +1003,23 @@ export default function App({ path: propPath } = {}) {
         <SiteNav base="/" />
         <main className="pt-24">
           <ThoughtsPage />
+        </main>
+        <Footer base="/" />
+      </div>
+    );
+  }
+  if (isWork || isCaseStudy || isInsights || isContact || isArchive || isResume) {
+    return (
+      <div className="min-h-screen bg-paper font-serif text-ink antialiased dark:bg-night dark:text-cream">
+        <CursorTrail />
+        <SiteNav base="/" />
+        <main className="pt-24">
+          {isWork ? <WorkPage /> : null}
+          {isCaseStudy ? <CaseStudyPage slug={workSlug} /> : null}
+          {isInsights ? <InsightsPage /> : null}
+          {isContact ? <ContactPage /> : null}
+          {isArchive ? <ArchivePage /> : null}
+          {isResume ? <ResumePage /> : null}
         </main>
         <Footer base="/" />
       </div>
@@ -1006,12 +1094,15 @@ export default function App({ path: propPath } = {}) {
       <CustomCursor />
       <SiteNav />
       <main>
-        <FirstBuildBanner />
-        <PortfolioHero />
-        <Motto />
+        <PortfolioHomeSections />
         <PinnedBio />
-        <WorkRooms />
-        <CloseSection />
+        <FirstBuildBanner />
+        <PortfolioHomeClose />
+        <CloseSection
+          heading="Let's talk about what needs building."
+          intro="I welcome conversations with Humans working on difficult operational problems, AI implementation, research systems, information infrastructure, and technology products. Whether you are building a company, improving an existing operation, or exploring a new approach to a complex problem, I would be interested in hearing about it."
+          defaultTopic="ai-operations"
+        />
       </main>
       <PortfolioFooter />
     </div>

@@ -189,7 +189,7 @@ export function AuditPage() {
         )}
       </form>
       <p className="mt-12 text-sm text-ink-soft dark:text-cream-soft">
-        D&rsquo;Vaughn House — Independent AI Orchestrator, Cincinnati, Ohio
+        D&rsquo;Vaughn House. AI Operations &amp; Research Systems, Cincinnati, Ohio.
       </p>
     </div>
   );

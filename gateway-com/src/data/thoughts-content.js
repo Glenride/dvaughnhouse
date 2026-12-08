@@ -16,7 +16,7 @@ export const BENEFITS = [
   {
     n: "02",
     title: "Get the evidence",
-    body: "What's really behind drug shortages, in plain English. Free to read.",
+    body: "What is behind drug shortages, explained in plain English.",
   },
   {
     n: "03",
@@ -68,14 +68,14 @@ export const STAGES = [
   {
     n: "Stage 02",
     title: "The Issuer",
-    sub: "Glenride",
-    body: "The think tank doesn't just publish research — it stamps it. Claim, evidence, verifier, timestamp. Other institutions sell reputation. Glenride sells receipts.",
+    sub: "Witness",
+    body: "Witness is the secure data attestation layer. It supports examination of records and activities with evidence, timestamps, blockchain anchoring, and a public registry.",
   },
   {
     n: "Stage 03",
     title: "The Proven Library",
     sub: "SpinWave",
-    body: "Scholars earn for verified manuscripts and datasets; readers license knowledge they can trust. Set knowledge free — then prove it.",
+    body: "SpinWave is the database and foundational knowledge infrastructure. Pearls is the data framework. ShortageSignal is the first application.",
   },
 ];
 

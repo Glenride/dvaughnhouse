@@ -16,8 +16,17 @@
 // is never rendered here, and no counts from it are ever stated.
 import { SITE } from "./site.js";
 import { absUrl, mdPage, mdTable, tokenCount } from "./format.js";
-import { PROJECTS, PROJECT_CARD_PROJECTS, ROOM_PROJECTS, projectById } from "../../data/projects.js";
+import { PROJECTS, PROJECT_CARD_PROJECTS, projectById } from "../../data/projects.js";
 import { BIO_PARAS } from "../../data/home-content.js";
+import {
+  ARCHIVE_PROJECTS,
+  CAPABILITIES,
+  CASE_STUDIES,
+  CONTACT_TOPICS,
+  GLENRIDE_LAYERS,
+  INSIGHT_CATEGORIES,
+  INSIGHT_ENTRIES,
+} from "../../data/work-content.js";
 import {
   AREAS,
   BENEFITS,
@@ -41,15 +50,39 @@ import {
 
 const RELATED = {
   home: [
+    { label: "Work", href: absUrl("/work") },
     { label: "About", href: absUrl("/about") },
-    { label: "Projects", href: absUrl("/projects") },
-    { label: "Thoughts", href: absUrl("/thoughts") },
-    { label: "The First Build", href: absUrl("/first-build") },
+    { label: "Insights", href: absUrl("/insights") },
+    { label: "Contact", href: absUrl("/contact") },
+    { label: "Glenride", href: "https://glenride.com" },
   ],
   about: [
-    { label: "Home", href: absUrl("/") },
-    { label: "Projects", href: absUrl("/projects") },
+    { label: "Work", href: absUrl("/work") },
+    { label: "Resume", href: absUrl("/resume") },
+    { label: "Contact", href: absUrl("/contact") },
+    { label: "Glenride", href: "https://glenride.com" },
+  ],
+  work: [
+    { label: "About", href: absUrl("/about") },
+    { label: "Archive", href: absUrl("/projects/archive") },
+    { label: "Glenride", href: "https://glenride.com" },
+  ],
+  insights: [
     { label: "Thoughts", href: absUrl("/thoughts") },
+    { label: "Work", href: absUrl("/work") },
+  ],
+  contact: [
+    { label: "Work", href: absUrl("/work") },
+    { label: "Glenride", href: "https://glenride.com" },
+  ],
+  archive: [
+    { label: "Work", href: absUrl("/work") },
+    { label: "Projects", href: absUrl("/projects") },
+  ],
+  resume: [
+    { label: "About", href: absUrl("/about") },
+    { label: "Work", href: absUrl("/work") },
+    { label: "Contact", href: absUrl("/contact") },
   ],
   donate: [
     { label: "Become a patron", href: absUrl("/patron") },
@@ -82,57 +115,103 @@ const RELATED = {
   ],
 };
 
-function homeBody() {
-  const rooms = ROOM_PROJECTS.map(
-    (r) =>
-      `### ${r.label}\n\n${r.status}\n\n${r.line || ""}\n\n[${r.btn}](${r.href})`,
-  ).join("\n\n");
+function architectureBody() {
   return [
-    "Understand the system. *Build your way out.*",
+    "Glenride is the business.",
     "",
-    "Independent AI Orchestrator · Cincinnati, Ohio",
+    ...GLENRIDE_LAYERS.map((layer) => `- **${layer.name}:** ${layer.role} [${layer.linkLabel}](${layer.href})`),
+    "",
+    "Witness attestation, blockchain anchoring, and the public registry support examination of records.",
+  ].join("\n");
+}
+
+function homeBody() {
+  return [
+    "Research Operations | Applied AI | Systems Development",
+    "",
+    "AI Operations & Research Systems",
+    "",
+    "I build systems that make complex work easier to understand, verify, and execute.",
+    "",
+    "I bring together research operations, systems thinking, and applied AI to solve problems involving fragmented information and complex workflows. I bring 12 years in research operations to independent technology products and AI-assisted systems.",
+    "",
+    "Understand the system. Build your way out.",
+    "",
+    "## Professional capabilities",
+    "",
+    ...CAPABILITIES.map((item) => `### ${item.title}
+
+${item.body}`),
+    "",
+    "## Selected work",
+    "",
+    ...CASE_STUDIES.map((item) => `### ${item.title}
+
+Status: ${item.status}
+
+${item.summary}
+
+[Explore case study](${absUrl(`/work/${item.slug}`)})`),
+    "",
+    "## Professional background",
+    "",
+    "Built in regulated environments. Building independently now. My professional foundation comes from 12 years in research operations.",
     "",
     ...BIO_PARAS,
     "",
-    "## The work",
+    "## Working philosophy",
     "",
-    `The systems I actually run: ${ROOM_PROJECTS.map((r) => r.label).join(", ")} — built in the open.`,
+    "The machine proposes. The Human decides. Technology should expand Human capacity, not replace Human responsibility.",
     "",
-    rooms,
+    "## Glenride",
     "",
-    "## Keep building with intention",
+    architectureBody(),
     "",
-    "The tools keep getting faster at generating. Deciding what deserves to exist, and how it feels, stays Human. If a system of yours needs building or proving, start with one conversation.",
+    "## Contact",
     "",
-    `Contact: ${SITE.contactEmail}. The contact form is on the homepage; topics are partnership, research collaboration, press, speaking, or something else.`,
-    "",
-    "Founder, Glenride.",
+    `Start a conversation at ${absUrl("/contact")}. Topics include ${CONTACT_TOPICS.map((topic) => topic.label).join(", ")}.`,
   ].join("\n");
 }
 
 function aboutBody() {
   return [
-    "For over a decade I managed data pipelines and regulatory compliance for clinical trials — first at the University of Cincinnati, then at AstraZeneca and Merck. That work taught me two things: how to run systems where mistakes have consequences, and how much good work dies inside bureaucracy.",
+    "Built in regulated environments. Building independently now.",
     "",
-    "Today I operate as an independent AI orchestrator. I design agentic systems that run on hardware I own, publish research through Glenride, and build in public so the receipts are visible. Human judgment stays at the top of every system I ship — the machine proposes, the Human decides.",
+    "I am D'Vaughn House, a research and operations professional, independent builder, and founder of [Glenride](https://glenride.com). My background spans 12 years in research operations, where data quality, documentation, process integrity, and accountability are essential.",
     "",
-    "## About Glenride",
+    "Founder of Glenride, an independent company developing information infrastructure, research intelligence, and practical applications of AI. Independent AI Orchestrator is a secondary descriptor. The primary positioning is AI Operations & Research Systems.",
     "",
-    SITE.glenride,
+    "## Professional foundation",
     "",
-    "We study supply chains, pharmaceutical data, and the software systems modern life quietly depends on. We measure what others guess at, we show our sources, and we sign our work. When a finding is strong enough to change a rule, we carry it to the people who write the rules. When an answer can become a tool, we build the tool.",
+    "- Clinical Research Assistant, University of Cincinnati Infectious Diseases, May 2013 to May 2022.",
+    "- Senior Clinical Research Coordinator, ICON contract, June 2022 to October 2023. Built a Real World Evidence source-of-truth Airtable for a global pharma sponsor group of more than 30 epidemiologists. No AI was used on that project.",
+    "- Site Management Associate I, ICON contract at Merck, November 2023 to September 2024.",
     "",
-    "Our money comes from our work, so our conclusions answer to evidence, not to a sponsor. — D'Vaughn House, Founder",
+    "For most of that time I worked as a coordinator. The principal investigator and research manager ran operations. My research operations responsibility came at Merck.",
+    "",
+    "## The independent builder",
+    "",
+    "Glenride gives me an environment to investigate problems, develop products, test ideas, and apply what I have learned across research, operations, and technology.",
+    "",
+    architectureBody(),
+    "",
+    "## Working philosophy",
+    "",
+    "Technology should expand Human capacity. Systems should be understandable. Evidence should be traceable. Responsibility should remain clear. The machine proposes. The Human decides.",
+    "",
+    "Understand the system. Build your way out.",
     "",
     "## The five pillars",
     "",
-    ...PILLARS.map((p) => `### ${p.title}\n\n${p.body}`),
+    ...PILLARS.map((pillar) => `### ${pillar.title}
+
+${pillar.body}`),
   ].join("\n");
 }
 
 function donateBody() {
   return [
-    "Fund independent investigation into the systems that touch your health, your work, and your future — and keep the findings free for everyone.",
+    "Fund independent investigation into the systems that touch your health, your work, and your future — and keep the findings public.",
     "",
     "## Plain talk first",
     "",
@@ -140,12 +219,12 @@ function donateBody() {
     "",
     "## Where does my donation go?",
     "",
-    "Straight to independent work. Donations fund Glenride's investigations — drug-shortage research, supply-chain analysis, plain-language publishing — plus the infrastructure that keeps everything free to read. They don't buy influence over findings, equity, tokens, or returns. The address is a 1-of-1 Safe on Base, controlled by my own wallet, and every investigation is published whether the conclusions are convenient or not.",
+    "Straight to independent work. Donations fund Glenride's investigations — drug-shortage research, supply-chain analysis, plain-language publishing — plus the infrastructure that keeps everything public to read. They don't buy influence over findings, equity, tokens, or returns. The address is a 1-of-1 Safe on Base, controlled by my own wallet, and every investigation is published whether the conclusions are convenient or not.",
     "",
     "## Sponsor the findings. Never the conclusions.",
     "",
     "- **Evidence nobody bought.** Every investigation is funded by people, not sponsors — so when Glenride publishes on drug shortages, you know the conclusion wasn't purchased.",
-    "- **Research that stays public.** Findings go out in plain language, free to read. Your support is what keeps it that way — no paywall, no gatekeeper.",
+    "- **Research that stays public.** Findings go out in plain language for public reading. Your support is what keeps it that way — no paywall, no gatekeeper.",
     "- **Eyes on your own medicine cabinet.** 227 drugs are in shortage in the U.S., as of Q2 2026 (ASHP). Independent investigation into why is a public good you personally benefit from.",
     "",
     "## What it never does",
@@ -162,7 +241,7 @@ function donateBody() {
     "",
     "## Another way to support",
     "",
-    `If you'd rather support the work commercially, reach out through the [contact form](${absUrl("/")}#contact).`,
+    `If you'd rather support the work commercially, reach out through the [contact form](${absUrl("/contact")}).`,
   ].join("\n");
 }
 
@@ -200,7 +279,7 @@ function firstBuildBody() {
     "",
     "You're the one holding it together. In five days, one real job in your company stops depending on you, and you get a standard you can show a client.",
     "",
-    `[Book a fit call](${absUrl("/first-build")}#contact) — free, 20 minutes.`,
+    `[Book a fit call](${absUrl("/first-build")}#contact). 20 minutes.`,
     "",
     "## You might recognize this",
     "",
@@ -234,7 +313,7 @@ function firstBuildBody() {
     "",
     "## Who you'd be working with",
     "",
-    "D'Vaughn House spent nearly 12 years in clinical research operations at the University of Cincinnati, AstraZeneca, and Merck, where work had to pass audit the first time. That's the standard your system is built to.",
+    "D'Vaughn House brings 12 years in research operations, including University of Cincinnati clinical research and ICON contract roles, where work had to pass audit the first time. That is the standard your system is built to.",
     "",
     "Built in Cincinnati, Ohio. In person across the Tri-State, remote anywhere.",
     "",
@@ -246,7 +325,7 @@ function firstBuildBody() {
     "",
     "**Who owns the system?** You do. It is built on your tools, and you keep the runbook, the standard, and your examples and rules written down.",
     "",
-    "**What if the fit call says no?** No engagement, no charge. The fit call is free. If the job is not a fit on Day 1, you get a full refund before any building starts.",
+    "**What if the fit call says no?** No engagement, no charge. The fit call carries no charge. If the job is not a fit on Day 1, you get a full refund before any building starts.",
     "",
     "## Start with one question",
     "",
@@ -277,7 +356,7 @@ function thoughtsBody() {
     "",
     "## Everything here runs on one principle: proof, not promises",
     "",
-    "This site is the gateway to my work as an independent AI orchestrator — one door into Glenride's investigations, the SpinWave scholarly commons, and the store. It's for anyone who wants proof, not promises: plain-language research and AI systems built in the open, verified before asserted.",
+    "This site is the professional home for my work in AI Operations and Research Systems. It connects to Glenride, SpinWave, and the wider body of independent work. It's for anyone who wants proof, not promises: plain-language research and AI systems built in the open, verified before asserted.",
     "",
     "## What you get",
     "",
@@ -298,7 +377,7 @@ function thoughtsBody() {
     "",
     "## Three stages, one loop",
     "",
-    "The AI chief-of-staff OS does the work — directed, logged, verified. Glenride attests it — signed proof that it happened as claimed. SpinWave publishes the best of it — a library where knowledge isn't just free, it's proven. Every attestation makes the next one stronger.",
+    "The AI chief-of-staff OS does the work — directed, logged, verified. Glenride attests it — signed proof that it happened as claimed. SpinWave publishes the best of it — a library where knowledge is structured and proven. Every attestation makes the next one stronger.",
     "",
     ...STAGES.map((s) => `### ${s.title} — ${s.sub}\n\n${s.body}`),
     "",
@@ -308,7 +387,7 @@ function thoughtsBody() {
     "",
     ...AREAS.map((a) => `### ${a.title}\n\n${a.body}`),
     "",
-    "All published free, in plain language.",
+    "All published in plain language.",
     "",
     "## Elsewhere",
     "",
@@ -363,6 +442,107 @@ function auditBody() {
   ].join("\n");
 }
 
+
+function workBody() {
+  return [
+    "The systems I build. The problems I investigate.",
+    "",
+    "My projects explore how research, operations, information infrastructure, and applied AI can work together to solve practical problems. Each status is labeled as verified.",
+    "",
+    ...CASE_STUDIES.map((item) => `## ${item.category}\n\n### ${item.title}\n\nStatus: ${item.status}\n\n${item.summary}\n\n[Explore case study](${absUrl(`/work/${item.slug}`)})`),
+    "",
+    "## Experimental Projects",
+    "",
+    `Older and experimental projects are preserved in the [archive](${absUrl("/projects/archive")}).`,
+  ].join("\n");
+}
+
+function caseStudyBody(item) {
+  return [
+    `Status: ${item.status}`,
+    "",
+    item.intro,
+    "",
+    "## Capabilities demonstrated",
+    "",
+    ...item.capabilities.map((capability) => `- ${capability}`),
+    "",
+    ...item.sections.map((section) => `## ${section.heading}\n\n${section.body}`),
+    "",
+    "## Personal contribution",
+    "",
+    "I defined the problem, designed the approach, built or directed the system work, and reviewed the result against the evidence available. Human review remains part of the operating model.",
+    "",
+    "## Related links",
+    "",
+    ...item.links.map((link) => `- [${link.label}](${link.href})`),
+  ].join("\n");
+}
+
+function insightsBody() {
+  return [
+    "A collection of observations, research, experiments, and commentary on the systems shaping how Humans work and make decisions. Existing writing and research surfaces are preserved and linked from here.",
+    "",
+    "## Categories",
+    "",
+    ...INSIGHT_CATEGORIES.map((category) => `- ${category}`),
+    "",
+    ...INSIGHT_ENTRIES.map((entry) => `## ${entry.title}\n\nCategory: ${entry.category}\n\n${entry.body}\n\n[${entry.cta}](${entry.href.startsWith("/") ? absUrl(entry.href) : entry.href})`),
+  ].join("\n");
+}
+
+function contactBody() {
+  return [
+    "I am interested in conversations about AI operations, research systems, information infrastructure, product development, and complex operational challenges.",
+    "",
+    "The contact form asks for name, email, optional organization, topic, and message.",
+    "",
+    "## Topics",
+    "",
+    ...CONTACT_TOPICS.map((topic) => `- ${topic.label}`),
+    "",
+    "Visit [Glenride](https://glenride.com) or connect on [LinkedIn](https://www.linkedin.com/in/dvaughnhouse).",
+  ].join("\n");
+}
+
+function archiveBody() {
+  return [
+    "Older projects are preserved here because they show curiosity, experimentation, and technical exploration. Status labels and links were checked before publication.",
+    "",
+    ...ARCHIVE_PROJECTS.map((project) => `## ${project.name}\n\nStatus: ${project.status}\n\n${project.line}\n\n[Visit ${project.name}](${project.href})`),
+  ].join("\n");
+}
+
+function resumeBody() {
+  return [
+    "AI Operations & Research Systems",
+    "",
+    "Research and operations professional building AI-assisted systems, information infrastructure, and practical technology products. Founder of [Glenride](https://glenride.com). Cincinnati, Ohio.",
+    "",
+    "## Experience",
+    "",
+    "### Founder, Glenride",
+    "",
+    "Building information infrastructure, research intelligence, and practical applications of AI. SpinWave is the database. Pearls is the data framework. ShortageSignal is the first application. Witness is the secure data attestation layer.",
+    "",
+    "### Site Management Associate I, Merck",
+    "",
+    "ICON contract. November 2023 to September 2024. Research operations role within a regulated clinical research environment.",
+    "",
+    "### Senior Clinical Research Coordinator",
+    "",
+    "ICON contract. June 2022 to October 2023. Built a Real World Evidence source-of-truth Airtable for a global pharma sponsor group of more than 30 epidemiologists. No AI was used on that project.",
+    "",
+    "### Clinical Research Assistant, University of Cincinnati Infectious Diseases",
+    "",
+    "May 2013 to May 2022. Clinical research work in a regulated academic medical environment.",
+    "",
+    "## Capabilities",
+    "",
+    ...CAPABILITIES.map((item) => `- ${item.title}`),
+  ].join("\n");
+}
+
 // Route inventory. `updated` is the page's real lastmod (from the
 // sitemap / the change that last touched the page), never "now".
 // `section` drives the llms.txt grouping and the llms-full.txt order:
@@ -371,41 +551,107 @@ export const ROUTES = [
   {
     path: "/",
     mdPath: "/index.md",
-    title: "D'Vaughn House — Independent AI Orchestrator",
+    title: "D'Vaughn House | AI Operations, Research Systems & Applied AI",
     summary:
-      "D'Vaughn House is an Independent AI Orchestrator in Cincinnati, Ohio, helping small businesses and independent operators adopt AI one real workflow at a time.",
+      "AI Operations and Research Systems. D'Vaughn House builds systems that make complex work easier to understand, verify, and execute.",
     aiSummary:
-      "D'Vaughn House is an Independent AI Orchestrator in Cincinnati, Ohio, and founder of Glenride. This is the gateway to his work: AI systems, Glenride research, and 11 public projects.",
+      "D'Vaughn House brings 12 years in research operations to AI-assisted systems, information infrastructure, and practical technology products. He is founder of Glenride.",
     description:
-      "I help operators and decision-makers see where their critical systems break before harm hits. Founder of Glenride, which is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge.",
-    updated: "2026-11-23",
+      "Research and operations professional building AI-assisted systems, information infrastructure, and practical technology products. Explore independent projects and professional experience.",
+    updated: "2026-12-08",
     section: "core",
     render: homeBody,
   },
   {
     path: "/about",
     mdPath: "/about.md",
-    title: "About — D'Vaughn House",
+    title: "About D'Vaughn House | AI Operations & Research Systems",
     summary:
-      "Built in regulated rooms. Building outside them now: over a decade in clinical research, now an independent AI orchestrator and founder of Glenride.",
+      "Built in regulated environments. Building independently now. Twelve years in research operations and founder of Glenride.",
     aiSummary:
-      "About D'Vaughn House: over a decade managing data pipelines and regulatory compliance for clinical trials, now an independent AI orchestrator and founder of Glenride, which is developing intelligence infrastructure designed to transform fragmented information into structured, persistent, verifiable, and actionable knowledge.",
+      "About D'Vaughn House: 12 years in research operations, University of Cincinnati clinical research, ICON contract roles, Airtable systems work, and founder of Glenride.",
     description:
-      "About D'Vaughn House: clinical research background, Glenride, and the five pillars of the work.",
-    updated: "2026-10-21",
+      "About D'Vaughn House, AI Operations and Research Systems professional and founder of Glenride.",
+    updated: "2026-12-08",
     section: "core",
     render: aboutBody,
+  },
+  {
+    path: "/work",
+    mdPath: "/work.md",
+    title: "Selected Work | D'Vaughn House",
+    summary: "The systems I build. The problems I investigate across pharmaceutical intelligence, knowledge infrastructure, AI operations, product development, and experimental projects.",
+    aiSummary: "Selected work by D'Vaughn House with verified status labels and case studies for ShortageSignal and Pearls, SpinWave and Witness, ThinkTank OS, and D'Quizz.",
+    description: "Selected work in pharmaceutical intelligence, knowledge infrastructure, AI operations, and product development.",
+    updated: "2026-12-08",
+    section: "core",
+    render: workBody,
+  },
+  ...CASE_STUDIES.map((item) => ({
+    path: `/work/${item.slug}`,
+    mdPath: `/work/${item.slug}.md`,
+    title: `${item.pageTitle} | D'Vaughn House`,
+    summary: item.summary,
+    aiSummary: `${item.title}. Status: ${item.status}. ${item.summary}`,
+    description: item.summary,
+    updated: "2026-12-08",
+    section: "core",
+    render: () => caseStudyBody(item),
+  })),
+  {
+    path: "/insights",
+    mdPath: "/insights.md",
+    title: "Insights | D'Vaughn House",
+    summary: "Research, systems, and applied intelligence across AI operations, information infrastructure, verification, healthcare technology, and independent building.",
+    aiSummary: "Insights index preserving existing Thoughts and Dispatch writing with category organization.",
+    description: "Research, systems, and applied intelligence from D'Vaughn House.",
+    updated: "2026-12-08",
+    section: "core",
+    render: insightsBody,
+  },
+  {
+    path: "/contact",
+    mdPath: "/contact.md",
+    title: "Start a Conversation | D'Vaughn House",
+    summary: "Contact D'Vaughn House about AI operations, research systems, information infrastructure, product development, consulting, partnerships, or professional opportunities.",
+    aiSummary: "Contact form with name, email, optional organization, topic, and message fields.",
+    description: "Start a conversation about AI operations, research systems, information infrastructure, or product development.",
+    updated: "2026-12-08",
+    section: "core",
+    render: contactBody,
+  },
+  {
+    path: "/projects/archive",
+    mdPath: "/projects/archive.md",
+    title: "Experiments and Independent Builds | D'Vaughn House",
+    summary: "Archived and experimental projects including InspireWrite, Apply, Bot HQ, Dispatch, Homelab, The Free-Will Machine, and Glenride Catalog.",
+    aiSummary: "Project archive with concise descriptions, verified status labels, and checked links.",
+    description: "Experiments and independent builds by D'Vaughn House.",
+    updated: "2026-12-08",
+    section: "core",
+    render: archiveBody,
+  },
+  {
+    path: "/resume",
+    mdPath: "/resume.md",
+    title: "Resume | D'Vaughn House",
+    summary: "Resume for D'Vaughn House, AI Operations and Research Systems professional and founder of Glenride.",
+    aiSummary: "Verified experience includes University of Cincinnati clinical research, ICON contract roles, Airtable systems work, and Glenride.",
+    description: "Resume for D'Vaughn House in AI Operations and Research Systems.",
+    updated: "2026-12-08",
+    section: "core",
+    render: resumeBody,
   },
   {
     path: "/donate",
     mdPath: "/donate.md",
     title: "Donate — D'Vaughn House",
     summary:
-      "Fund independent investigation into the systems that touch your health, your work, and your future — and keep the findings free for everyone.",
+      "Fund independent investigation into the systems that touch your health, your work, and your future — and keep the findings public.",
     aiSummary:
       "Donate to fund Glenride's independent investigations. D'Vaughn House is not a nonprofit and donations are not tax-deductible; the donation address is a 1-of-1 Safe on Base.",
     description:
-      "Support independent research: donations fund Glenride investigations and keep findings free. Not a nonprofit; not tax-deductible.",
+      "Support independent research: donations fund Glenride investigations and keep findings public. Not a nonprofit; not tax-deductible.",
     updated: "2026-10-21",
     section: "core",
     render: donateBody,
@@ -433,7 +679,7 @@ export const ROUTES = [
     aiSummary:
       "The First Build is an AI workflow automation service: a five-day sprint that builds the first working piece of a company's operating system, one real job running in its tools, plus a visible standard. $2,500 to $3,500 at $175 per hour. A standard build takes 15 to 20 hours, about $2,625, with a $3,500 hard cap. Fixed quote in writing before work starts.",
     description:
-      "AI workflow automation services: one workflow automated in a week for $2,500 to $3,500, fixed quote, human check on every output. Book a free fit call.",
+      "AI workflow automation services: one workflow automated in a week for $2,500 to $3,500, fixed quote, human check on every output. Book a fit call.",
     updated: "2026-11-26",
     section: "core",
     render: firstBuildBody,
@@ -459,7 +705,7 @@ export const ROUTES = [
     summary: `What I'm building: ${PROJECT_CARD_PROJECTS.length} public projects, from ThinkTank OS and Witness to SpinWave, InspireWrite, D'Quizz, and The Den.`,
     aiSummary: `Projects: ${PROJECT_CARD_PROJECTS.length} public projects by D'Vaughn House, each with its status and a one-line description, linking out to the live project sites.`,
     description: `All ${PROJECT_CARD_PROJECTS.length} public projects, with status and one-line descriptions.`,
-    updated: "2026-11-23",
+    updated: "2026-12-08",
     section: "core",
     render: projectsBody,
   },
@@ -547,7 +793,11 @@ export function getMarkdown(path) {
         ? "home"
         : route.path === "/first-build"
           ? "firstBuild"
-          : route.path.slice(1)
+          : route.path.startsWith("/work/")
+            ? "work"
+            : route.path === "/projects/archive"
+              ? "archive"
+              : route.path.slice(1)
     ] || [{ label: "Home", href: absUrl("/") }],
   });
 }
@@ -756,7 +1006,7 @@ export function renderRobotsTxt() {
 // the slash.
 const sitemapPath = (p) => (p === "/" ? p : `${p}/`);
 export function renderSitemapXml() {
-  const priority = { "/": "1.0", "/about": "0.8", "/thoughts": "0.8", "/projects": "0.8", "/terms": "0.3", "/privacy": "0.3" };
+  const priority = { "/": "1.0", "/work": "0.9", "/about": "0.8", "/insights": "0.8", "/contact": "0.8", "/thoughts": "0.7", "/projects": "0.7", "/terms": "0.3", "/privacy": "0.3" };
   const urls = ROUTES.map(
     (r) =>
       `  <url>\n    <loc>${absUrl(sitemapPath(r.path))}</loc>\n    <lastmod>${r.updated}</lastmod>\n    <priority>${priority[r.path] || "0.6"}</priority>\n  </url>`,

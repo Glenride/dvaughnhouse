@@ -3,6 +3,7 @@ import { Parallax } from "./motion.jsx";
 import { ROOM_PROJECTS } from "./data/projects.js";
 
 import { BIO_PARAS } from "./data/home-content.js";
+import { CONTACT_TOPICS } from "./data/work-content.js";
 import { ARROW, PROJECT_ICONS } from "./data/projectIcons.jsx";
 import heroLight from "./assets/hero-network-light.webp";
 import heroDark from "./assets/hero-network-dark.webp";
@@ -147,10 +148,10 @@ export function CustomCursor() {
 
 export function FirstBuildBanner() {
   return (
-    <div className="bg-sienna-deep pt-24 text-paper">
+    <div className="bg-sienna-deep text-paper">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-6 py-3 text-left lg:px-8">
         <p className="text-sm font-semibold">
-          The First Build — build the capacity before you need it.
+          The First Build: build the capacity before you need it.
         </p>
         <a href="/first-build" className="text-sm font-bold underline underline-offset-4 hover:text-cream">
           See how it works →
@@ -202,7 +203,7 @@ export function Motto() {
         <h2 className="ph-motto-text reveal reveal-replay">
           Understand the system. <em>Build your way out.</em>
         </h2>
-        <p className="ph-motto-role reveal reveal-delay reveal-replay">Independent AI Orchestrator &middot; Cincinnati, Ohio</p>
+        <p className="ph-motto-role reveal reveal-delay reveal-replay">AI Operations &amp; Research Systems &middot; Cincinnati, Ohio</p>
       </div>
     </section>
   );
@@ -418,9 +419,9 @@ export function WorkRooms() {
 export function CloseSection({
   heading = "Keep building with intention.",
   intro,
-  defaultTopic = "partnership",
+  defaultTopic = "ai-operations",
 } = {}) {
-  const [form, setForm] = useState({ name: "", email: "", topic: defaultTopic, message: "", company: "" });
+  const [form, setForm] = useState({ name: "", email: "", organization: "", topic: defaultTopic, message: "", company: "" });
   const [status, setStatus] = useState({ state: "idle", message: "" });
 
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
@@ -437,7 +438,7 @@ export function CloseSection({
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         setStatus({ state: "success", message: "Received. I'll read it personally — thank you." });
-        setForm({ name: "", email: "", topic: defaultTopic, message: "", company: "" });
+        setForm({ name: "", email: "", organization: "", topic: defaultTopic, message: "", company: "" });
       } else if (data.error === "storage_not_configured") {
         setStatus({ state: "error", message: "The contact form isn't online yet — check back soon." });
       } else if (data.error === "rate_limited") {
@@ -463,7 +464,6 @@ export function CloseSection({
             conversation.
           </p>
         )}
-        <span className="ph-email-pill">dvaughn@dvaughnhouse.com</span>
         <form className="ph-contact-form" onSubmit={submit}>
           <div className="ph-form-row">
             <div className="ph-form-field">
@@ -484,14 +484,22 @@ export function CloseSection({
             </div>
           </div>
           <div className="ph-form-field">
+            <label htmlFor="contact-organization">Organization (optional)</label>
+            <input
+              id="contact-organization" type="text" maxLength={150}
+              value={form.organization} onChange={set("organization")}
+              placeholder="Organization" autoComplete="organization"
+            />
+          </div>
+          <div className="ph-form-field">
             <label htmlFor="contact-topic">Topic</label>
             <select id="contact-topic" value={form.topic} onChange={set("topic")}>
-              <option value="partnership">Partnership</option>
-              <option value="first-build">First Build — fit call</option>
-              <option value="research">Research collaboration</option>
-              <option value="press">Press</option>
-              <option value="speaking">Speaking</option>
-              <option value="other">Something else</option>
+              {defaultTopic === "first-build" ? (
+                <option value="first-build">First Build fit call</option>
+              ) : null}
+              {CONTACT_TOPICS.map((topic) => (
+                <option key={topic.value} value={topic.value}>{topic.label}</option>
+              ))}
             </select>
           </div>
           <div className="ph-form-field">
@@ -545,7 +553,17 @@ export function PortfolioFooter() {
         </div>
       </div>
       <div className="ph-wrap ph-foot-row">
-        <span>Founder, Glenride</span>
+        <span>AI Operations | Research Systems | Independent Product Development</span>
+      </div>
+      <div className="ph-wrap ph-foot-row">
+        <span>Founder of <a href="https://glenride.com">Glenride</a></span>
+        <a href="/work">Work</a>
+        <a href="/about">About</a>
+        <a href="/insights">Insights</a>
+        <a href="/contact">Contact</a>
+        <a href="https://glenride.com">Glenride</a>
+        <a href="https://www.linkedin.com/in/dvaughnhouse">LinkedIn</a>
+        <a href="/resume">Resume</a>
         <a href="/privacy">Privacy</a>
         <a href="/terms">Terms</a>
       </div>

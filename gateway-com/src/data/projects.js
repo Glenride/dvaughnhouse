@@ -27,20 +27,20 @@ const RAW_PROJECTS = [
   {
     id: "thinktank",
     label: "ThinkTank OS",
-    href: "https://glenride.com",
-    status: "Live / In build",
+    href: "/work/ai-operations",
+    status: "In development",
     state: "in-build",
-    line: "The working surface and the database behind it: manuscripts and data, stored with attestation.",
+    line: "Internal AI operations system in use at Glenride. The commercial version remains in development and research.",
     room: true,
     projects: true,
   },
   {
     id: "witness",
     label: "Witness",
-    href: "https://glenride.com/attestations",
+    href: "https://glenride.com/research/attestations",
     status: "Live — V1 shipped",
     state: "live",
-    line: "Signed proof that work happened as claimed — attestations are issued and open to challenge.",
+    line: "The secure data attestation layer for evidence and examination of records and activities.",
     room: true,
     projects: true,
   },
@@ -48,9 +48,9 @@ const RAW_PROJECTS = [
     id: "spinwave",
     label: "SpinWave",
     href: "https://spinwave.tech",
-    status: "In build — live status not yet claimed",
+    status: "In development",
     state: "in-build",
-    line: "A manuscript and data repository built on one idea: the Humans who create new knowledge get paid proportionately for it.",
+    line: "The database and foundational knowledge infrastructure for Glenride.",
     room: true,
     projects: true,
     bioSystems: true,
@@ -61,7 +61,7 @@ const RAW_PROJECTS = [
     href: "https://inspirewrite.online",
     status: "Live",
     state: "live",
-    line: "InspireWrite by Glenride: scripture reading and private journaling, distraction-free by design.",
+    line: "A Bible reader and spiritual journal focused on reading and private reflection.",
     room: true,
     projects: true,
   },
@@ -71,7 +71,7 @@ const RAW_PROJECTS = [
     href: "https://dquizz.glenride.com",
     status: "Live — since October 22, 2026",
     state: "live",
-    line: "My most shipped product: a quiz-funnel tool with sign-in and Stripe subscriptions fully wired — plans run Starter $29/mo, Pro $99/mo, Agency $399/mo.",
+    line: "A live quiz and survey platform that turns interactive experiences into structured responses and potential leads.",
     room: true,
     projects: true,
     lockup: true,
@@ -82,7 +82,7 @@ const RAW_PROJECTS = [
     href: "https://blog.dvaughnhouse.com",
     status: "Live",
     state: "live",
-    line: "The blog. Plain-language investigations — drug shortages, supply chains, the systems that seek to harm you. Published free, verified before asserted.",
+    line: "Plain-language investigations into drug shortages, supply chains, and related systems.",
     projects: true,
     elsewhere: true,
   },
@@ -100,9 +100,9 @@ const RAW_PROJECTS = [
     id: "tress",
     label: "Tress Column",
     href: "https://tc.dvaughnhouse.com",
-    status: "In build — landing page live",
+    status: "In development",
     state: "in-build",
-    line: "The fair-launch platform, renamed from Pearls — the landing page is live while the exchange itself is still in build.",
+    line: "A fair-launch platform with a live landing page while the exchange remains in build.",
     projects: true,
     bioSystems: true,
   },
@@ -127,10 +127,10 @@ const RAW_PROJECTS = [
   {
     id: "catalog",
     label: "Glenride Catalog",
-    href: "https://glenride-catalog.pages.dev",
+    href: "https://catalog.glenride.com",
     status: "Live",
     state: "live",
-    line: "Public directory of everything Glenride has shipped — 66 entries, search + filters.",
+    line: "A public directory of Glenride work with search and filters.",
     projects: true,
   },
   {
@@ -139,7 +139,7 @@ const RAW_PROJECTS = [
     href: "https://apply.glenride.com",
     status: "Live — since November 25, 2026",
     state: "live",
-    line: "Startup job board ranked by freshness — postings from the boards the big sites miss, free for 3 results, then $7/mo.",
+    line: "A startup job board organized around fresh postings.",
     projects: true,
   },
   {
@@ -164,8 +164,8 @@ const RAW_PROJECTS = [
     id: "den",
     label: "The Den",
     href: "https://den.dvaughnhouse.com",
-    status: "Pre-launch",
-    state: "pre-launch",
+    status: "In development",
+    state: "in-build",
     elsewhere: true,
   },
 ];
@@ -181,9 +181,8 @@ export const ROOM_PROJECTS = PROJECTS.filter((p) => p.room);
 // /projects cards, in array order.
 export const PROJECT_CARD_PROJECTS = PROJECTS.filter((p) => p.projects);
 
-// Bio parenthetical order. NOT array order: the bio reads SpinWave,
-// Witness, Tress Column, while array order would give Witness first.
-export const BIO_SYSTEM_IDS = ["spinwave", "witness", "tress"];
+// Bio system order: SpinWave first, then Witness.
+export const BIO_SYSTEM_IDS = ["spinwave", "witness"];
 
 export function projectById(id) {
   return PROJECTS.find((p) => p.id === id);
