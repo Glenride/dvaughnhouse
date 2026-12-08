@@ -531,13 +531,13 @@ export function ResumePage() {
           </article>
           <article>
             <h3 className="font-display text-xl font-bold text-ink dark:text-cream">Site Management Associate I, Merck</h3>
-            <p className="text-sm font-semibold text-sienna-deep dark:text-sienna">ICON contract. November 2023 to September 2024</p>
+            <p className="text-sm font-semibold text-sienna-deep dark:text-sienna">November 2023 to September 2024</p>
             <p className={`${body} mt-2`}>Research operations role within a regulated clinical research environment.</p>
           </article>
           <article>
-            <h3 className="font-display text-xl font-bold text-ink dark:text-cream">Senior Clinical Research Coordinator</h3>
-            <p className="text-sm font-semibold text-sienna-deep dark:text-sienna">ICON contract. June 2022 to October 2023</p>
-            <p className={`${body} mt-2`}>Built a Real World Evidence source-of-truth Airtable for a global pharma sponsor group of more than 30 epidemiologists. The system was built one on one with Airtable. No AI was used on that project.</p>
+            <h3 className="font-display text-xl font-bold text-ink dark:text-cream">Senior Clinical Research Coordinator, AstraZeneca</h3>
+            <p className="text-sm font-semibold text-sienna-deep dark:text-sienna">June 2022 to October 2023</p>
+            <p className={`${body} mt-2`}>Built a Real World Evidence source-of-truth Airtable for the AstraZeneca Real World Evidence group of more than 30 epidemiologists. The system was built one on one with Airtable. No AI was used on that project.</p>
           </article>
           <article>
             <h3 className="font-display text-xl font-bold text-ink dark:text-cream">Clinical Research Assistant, University of Cincinnati Infectious Diseases</h3>

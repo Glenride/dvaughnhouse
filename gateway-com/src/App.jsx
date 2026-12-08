@@ -138,12 +138,12 @@ function AboutPage() {
             <p className={`${bodyCls} mt-3`}>Clinical research work in a regulated academic medical environment.</p>
           </article>
           <article className="rounded-2xl border border-line bg-paper p-7 dark:border-line-dark dark:bg-night-card">
-            <h3 className="font-display text-xl font-bold text-ink dark:text-cream">ICON contract</h3>
+            <h3 className="font-display text-xl font-bold text-ink dark:text-cream">AstraZeneca</h3>
             <p className="mt-2 text-sm font-semibold text-sienna-deep dark:text-sienna">Senior Clinical Research Coordinator. June 2022 to October 2023.</p>
-            <p className={`${bodyCls} mt-3`}>Built a Real World Evidence source-of-truth Airtable for a global pharma sponsor group of more than 30 epidemiologists. The work was built one on one with Airtable, with no AI used on that project.</p>
+            <p className={`${bodyCls} mt-3`}>Built a Real World Evidence source-of-truth Airtable for the AstraZeneca Real World Evidence group of more than 30 epidemiologists. The work was built one on one with Airtable, with no AI used on that project.</p>
           </article>
           <article className="rounded-2xl border border-line bg-paper p-7 dark:border-line-dark dark:bg-night-card">
-            <h3 className="font-display text-xl font-bold text-ink dark:text-cream">ICON contract at Merck</h3>
+            <h3 className="font-display text-xl font-bold text-ink dark:text-cream">Merck</h3>
             <p className="mt-2 text-sm font-semibold text-sienna-deep dark:text-sienna">Site Management Associate I. November 2023 to September 2024.</p>
             <p className={`${bodyCls} mt-3`}>Research operations responsibility in a regulated clinical research environment.</p>
           </article>
@@ -809,8 +809,7 @@ function FirstBuildPage() {
       </h2>
       <p className="mt-4 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
         D&rsquo;Vaughn House brings 12 years in research operations,
-        including University of Cincinnati clinical research and ICON
-        contract roles, where work had to pass audit the first time.
+        including work at the University of Cincinnati, AstraZeneca, and Merck, where work had to pass audit the first time.
         That is the standard your system is built to.
       </p>
       <p className="mt-4 max-w-3xl text-[1.0625rem] leading-[1.7] text-ink-soft dark:text-cream-soft">
